@@ -1,6 +1,7 @@
 /* 四維高中・暖心招生訪談導航 — 新版 */
 (function () {
   'use strict';
+  if (!window.SWSH_DATA) { document.getElementById("panelTitle").textContent = "尚未載入話術資料（data.js）"; return; }
   const { STAGES, ROLES, WARM_CUES_BY_STAGE, CORE_SCRIPTS } = window.SWSH_DATA;
 
   // ---------- 設定 ----------
