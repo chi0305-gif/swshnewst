@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163e73">
+<title>四維高中・暖心招生訪談導航</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">維</span>
+    <div>
+      <h1>四維高中・暖心招生訪談導航</h1>
+      <p>先聽對方最在意什麼 → 再選說法接住疑問 → 最後約定具體下一步</p>
+    </div>
+  </div>
+  <div class="tools">
+    <label class="search" aria-label="搜尋說法">
+      <input id="searchInput" type="search" placeholder="搜尋全部 480 組說法…" autocomplete="off">
+    </label>
+    <button class="btn" id="fontBtn" type="button" title="切換字體大小">字 <span id="fontLabel">標準</span></button>
+    <button class="btn" id="logBtn" type="button">📋 紀錄 <b id="logCount">0</b></button>
+    <button class="btn primary" id="addBtn" type="button">＋ 新增話術</button>
+  </div>
+</header>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="main" class="layout">
+  <aside class="roles" aria-label="選擇訪談對象">
+    <h2 class="step"><span>1</span>訪談對象</h2>
+    <div class="role-list" id="roleList"></div>
+  </aside>
+
+  <section class="content">
+    <h2 class="step"><span>2</span>訪談階段</h2>
+    <nav class="stages" id="stageTabs" aria-label="訪談階段"></nav>
+
+    <div class="tip" id="tipBox"></div>
+    <div class="cue" id="cueBox"></div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="panelTitle"></h2>
+          <p id="panelHint"></p>
+        </div>
+        <div id="panelActions"></div>
+      </div>
+      <div id="panelBody"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <strong>© 2026 四維高中招生中心 製作｜招生洽詢專線：03-8561455 分機 314、336</strong>
+  <p><b>【招生與個資警語】</b>本系統僅供本校招生宣導與訪談參考使用，各項獎助學金、學雜費減免、遠距住校優惠、課程學程與升學輔導措施，均以學校當學年度最新公告及核定實施辦法為準；涉及學生個人資料或訪談紀錄，請依《個人資料保護法》及校內個資資安規範妥善保管，切勿任意外流或作為非招生業務之用途。</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
