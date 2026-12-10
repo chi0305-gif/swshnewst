@@ -3,193 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#163e73">
+<meta name="theme-color" content="#12332e">
 <title>四維高中・暖心招生訪談導航</title>
 <style>
 :root{
-  --primary:#163e73;--primary-2:#23589e;--primary-soft:#e8f0fb;
-  --accent:#d95d1e;--accent-soft:#fff1e8;
-  --warm:#fff8eb;--warm-line:#f0c97a;
-  --bg:#f6f3ed;--card:#fff;--text:#1a1d20;--muted:#566069;--line:#dcd6ca;
-  --ok:#1e7e48;--danger:#b82518;
-  --radius:16px;--shadow:0 2px 10px rgba(22,62,115,.08);
-  --script:19px;
+  --ink:#12332e;--jade:#1f7a68;--jade-2:#e3f1ec;
+  --coral:#e8604c;--coral-2:#fdebe7;--gold:#e9b44c;--gold-2:#fff6de;
+  --sand:#f4efe4;--paper:#fffdf8;--line:#ddd5c3;--muted:#5d6b66;--text:#1b2623;
+  --script:20px;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
-body[data-font="large"]{--script:22px}
-body[data-font="xlarge"]{--script:26px}
+body[data-font="large"]{--script:23px}
+body[data-font="xlarge"]{--script:27px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--sand);color:var(--text);line-height:1.7;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(circle at 100% 0,#e9dcc0 0,transparent 40%),radial-gradient(circle at 0 100%,#d6eadf 0,transparent 35%);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99;border-radius:8px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;font-weight:800;color:var(--jade);margin-bottom:10px}
 
-/* top bar */
-.topbar{position:sticky;top:0;z-index:50;background:var(--primary);color:#fff;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 20px;box-shadow:0 3px 12px rgba(0,0,0,.18)}
-.brand{display:flex;gap:12px;align-items:center}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--accent);font-weight:800;font-size:1.3rem}
-.brand h1{font-size:1.2rem;line-height:1.3}
-.brand p{font-size:.82rem;opacity:.85}
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:var(--ink);color:#f6f1e3}
+.brand{display:flex;gap:14px;align-items:center}
+.seal{display:grid;place-items:center;width:46px;height:46px;background:var(--coral);color:#fff;font:800 1.5rem var(--serif);border-radius:6px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--gold)}
+.brand h1{font:800 1.35rem var(--serif);letter-spacing:.08em}
+.brand p{font-size:.8rem;opacity:.75}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.search input{width:230px;padding:8px 14px;border-radius:999px;border:2px solid transparent;background:rgba(255,255,255,.95);color:var(--text)}
-.btn{border:1.5px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:7px 13px;font-weight:700;font-size:.92rem;transition:.15s}
-.btn:hover{border-color:var(--primary);color:var(--primary)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#bf4d14;color:#fff}
-.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.danger{color:var(--danger);border-color:#efbcb8;background:#fff5f4}
-.btn.sm{padding:4px 10px;font-size:.84rem}
-.topbar .btn:not(.primary){background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.6)}
-.topbar .btn b{background:#fff;color:var(--primary);border-radius:999px;padding:0 8px;margin-left:4px}
+.tools input{width:240px;padding:8px 16px;border-radius:999px;border:none;background:rgba(255,255,255,.12);color:#fff}
+.tools input::placeholder{color:rgba(255,255,255,.65)}
+.chip{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#f6f1e3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem;transition:.15s}
+.chip:hover{background:rgba(255,255,255,.14)}
+.chip.solid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip b{background:var(--coral);color:#fff;border-radius:999px;padding:0 8px;margin-left:3px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#14472b;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.25s;z-index:99;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s;z-index:200}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* layout */
-.layout{max-width:1380px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
-.step{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--primary);margin-bottom:10px}
-.step span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:.8rem}
-.roles{position:sticky;top:78px;background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
-.role-list{display:flex;flex-direction:column;gap:7px}
-.role{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:#faf8f4;border:2px solid transparent;border-radius:12px;padding:9px 11px;transition:.15s}
-.role:hover{border-color:var(--primary-soft);background:var(--primary-soft)}
-.role[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
-.role .ico{font-size:1.6rem;line-height:1}
-.role b{display:block;font-size:1rem}
-.role small{display:block;font-size:.76rem;opacity:.75;line-height:1.35}
+/* who */
+.who,.journey{max-width:1240px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0}
+.people{display:flex;gap:10px;flex-wrap:wrap}
+.person{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;transition:.18s}
+.person:hover{border-color:var(--jade);transform:translateY(-2px)}
+.person .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--jade-2);font-size:1.5rem}
+.person b{display:block;font-size:.98rem;line-height:1.25}
+.person small{display:block;font-size:.72rem;color:var(--muted);line-height:1.25}
+.person[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(18,51,46,.3)}
+.person[aria-pressed="true"] .av{background:var(--gold)}
+.person[aria-pressed="true"] small{color:#cfe2dc}
+.whoTip{margin-top:12px;font-size:.94rem;color:#274a43;background:var(--jade-2);border-radius:12px;padding:9px 16px}
+.whoTip strong{color:var(--jade)}
 
-.stages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.stage{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;transition:.15s}
-.stage:hover{border-color:var(--primary)}
-.stage[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+/* route */
+.route{list-style:none;display:flex;overflow-x:auto;padding:6px 2px 14px;counter-reset:s;scrollbar-width:thin}
+.route li{flex:1 0 118px;position:relative;text-align:center}
+.route li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0}
+.route li:first-child::before{display:none}
+.route li.done::before,.route li.on::before{background:var(--jade)}
+.stop{position:relative;z-index:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 4px}
+.stop .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);border:3px solid var(--line);font:800 1.05rem var(--serif);color:var(--muted);transition:.2s}
+.stop .l{font-size:.82rem;font-weight:700;line-height:1.35;color:var(--muted)}
+.route li.done .n{background:var(--jade);border-color:var(--jade);color:#fff}
+.route li.on .n{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.18);box-shadow:0 0 0 6px var(--coral-2)}
+.route li.on .l{color:var(--ink)}
+.stop:hover .n{border-color:var(--jade)}
+.cue{margin-top:2px;font-size:.88rem;color:#6b4b08;background:var(--gold-2);border-left:4px solid var(--gold);border-radius:6px;padding:7px 14px}
+.cue:empty{display:none}
 
-.tip{background:var(--primary-soft);border-left:5px solid var(--primary);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:.95rem}
-.cue{background:var(--warm);border:1.5px solid var(--warm-line);color:#5c3c05;border-radius:10px;padding:9px 14px;margin-bottom:12px;font-size:.92rem;font-weight:600;display:flex;gap:10px;justify-content:space-between;align-items:center}
-.cue[hidden]{display:none}
-.cue button{border:none;background:rgba(0,0,0,.07);border-radius:8px;padding:3px 10px;font-weight:700;white-space:nowrap}
+/* main split */
+main{max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,4vw,48px)}
+.split{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+.slots{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:8px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.slots h2{font:800 1rem var(--serif);padding:10px 12px 6px;color:var(--ink)}
+.slot{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-radius:12px;padding:9px 10px;transition:.15s}
+.slot:hover{background:var(--jade-2)}
+.slot .no{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--sand);font-weight:800;font-size:.8rem;color:var(--muted)}
+.slot .tt{font-size:.92rem;font-weight:700;line-height:1.4}
+.slot .badge{font-size:.66rem;background:var(--ink);color:#fff;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:middle}
+.slot[aria-current="true"]{background:var(--ink);color:#fff}
+.slot[aria-current="true"] .no{background:var(--gold);color:var(--ink)}
 
-.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
-.panel-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--bg)}
-.panel-head h2{font-size:1.15rem;color:var(--primary)}
-.panel-head p{font-size:.86rem;color:var(--muted)}
+.reader{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px);box-shadow:0 14px 40px rgba(18,51,46,.08)}
+.reader-head{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.reader-head .code{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--coral)}
+.reader-head h2{font:800 clamp(1.3rem,2.6vw,1.8rem) var(--serif);color:var(--ink);line-height:1.35}
+.reader-head p{font-size:.84rem;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 14px;font-weight:700;font-size:.9rem;transition:.15s}
+.btn:hover{border-color:var(--jade);color:var(--jade)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.go{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.go:hover{background:#cf4a37;color:#fff}
+.btn.ok{background:var(--jade);border-color:var(--jade);color:#fff}
+.btn.danger{color:#b3261e;border-color:#efc2bd}
 
-/* grid cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.card{position:relative;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;min-height:112px;display:flex;flex-direction:column;gap:6px;transition:.18s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 20px rgba(217,93,30,.15)}
-.card .num{align-self:flex-start;font-size:.74rem;font-weight:800;background:var(--accent-soft);color:#b54209;border-radius:999px;padding:1px 9px}
-.card .t{font-weight:800;line-height:1.4;flex:1}
-.card .go{font-size:.82rem;font-weight:700;color:var(--accent)}
-.card .mine{position:absolute;right:10px;top:10px;font-size:.7rem;background:var(--primary);color:#fff;border-radius:6px;padding:0 6px}
+.flow{list-style:none;position:relative;padding-left:30px;font-size:var(--script);line-height:1.9}
+.flow::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--jade),var(--gold));border-radius:3px}
+.flow li{position:relative;padding:8px 0 14px}
+.flow li::before{content:"";position:absolute;left:-28px;top:19px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:4px solid var(--jade)}
+.flow li.hot::before{border-color:var(--coral);background:var(--coral)}
+.flow .lab{display:block;font-size:.62em;font-weight:800;letter-spacing:.12em;color:var(--jade);line-height:1.5}
+.flow li.hot .lab{color:var(--coral)}
+.flow li.hot{background:var(--coral-2);margin-left:-10px;padding-left:10px;border-radius:0 12px 12px 0}
+.next{margin-top:18px;display:grid;gap:8px;background:var(--gold-2);border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:.95rem}
+.next strong{color:#8a5a00}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:.86rem}
 
-/* detail */
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
-.bar .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{background:var(--accent-soft);color:#b54209;border:1.5px solid #f2c3a7;border-radius:9px;padding:3px 11px;font-weight:800}
-.script{background:#fffdf9;border:2px solid #e8e2d6;border-radius:14px;padding:6px 20px;font-size:var(--script);line-height:1.9}
-.script p{padding:10px 0;border-bottom:1px dashed #e3dccf}
-.script p:last-child{border-bottom:none}
-.script .lab{display:inline-block;font-size:.62em;font-weight:800;vertical-align:middle;margin-right:8px;padding:0 9px;border-radius:6px;background:var(--primary-soft);color:var(--primary);letter-spacing:.5px}
-.script .lab.hot{background:var(--accent-soft);color:#b54209}
-.guide{margin-top:12px;display:grid;gap:8px;background:var(--primary-soft);border:2px solid #b9d0ee;border-radius:14px;padding:12px 16px;font-size:.98rem}
-.guide strong{color:var(--primary)}
-.pager{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
-
-/* forms */
-.form{display:grid;gap:12px;max-width:760px}
+/* generic panel (editor/logs/search) */
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px)}
+.sheet>h2{font:800 1.4rem var(--serif);color:var(--ink)}
+.sheet>p.sub{color:var(--muted);font-size:.86rem;margin-bottom:16px}
+.form{display:grid;gap:12px;max-width:780px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form label{font-weight:700;font-size:.92rem;display:grid;gap:4px}
-.form input,.form select,.form textarea{border:2px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;width:100%}
-.form textarea{min-height:200px;resize:vertical;line-height:1.7}
-.err{background:#fdecec;border:1.5px solid #f2b4b0;color:var(--danger);padding:8px 12px;border-radius:9px;font-weight:700}
+.form label{font-weight:700;font-size:.9rem;display:grid;gap:4px}
+.form input,.form select,.form textarea{border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;width:100%}
+.form textarea{min-height:220px;resize:vertical;line-height:1.75}
+.err{background:#fdecec;border:1.5px solid #f2b4b0;color:#b3261e;padding:8px 12px;border-radius:10px;font-weight:700}
 .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-
-/* logs */
-.logbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.logbar select,.logbar input{border:2px solid var(--line);border-radius:9px;padding:6px 10px}
-.log{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-.log-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px;font-size:.84rem}
-.pill{background:#eef1f5;border-radius:6px;padding:1px 8px;font-weight:700}
-.pill.t{background:var(--primary);color:#fff}
-.pill.a{background:var(--accent-soft);color:#b54209}
+.hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hit{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;transition:.15s}
+.hit:hover{border-color:var(--coral)}
+.hit small{display:block;color:var(--coral);font-weight:800;font-size:.74rem}
+.hit b{font-size:.95rem;line-height:1.4}
+.logbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.logbar select,.logbar input{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.log{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:#fff}
+.log-top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:3px;font-size:.82rem}
+.pill{background:var(--sand);border-radius:6px;padding:1px 8px;font-weight:700}
+.pill.t{background:var(--ink);color:#fff}.pill.a{background:var(--coral-2);color:#b3402f}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
 
-.footer{max-width:1380px;margin:10px auto 40px;padding:16px 20px;font-size:.86rem;color:#3d444d;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
-.footer strong{color:var(--primary)}
-.footer p{margin-top:4px}
+.foot-note{max-width:1240px;margin:26px auto 90px;padding:0 clamp(16px,4vw,48px);font-size:.8rem;color:#4b5a55}
+.foot-note strong{color:var(--ink)}
+
+/* teleprompter */
+.tele{position:fixed;inset:0;z-index:300;background:var(--ink);color:#f6f1e3;display:flex;flex-direction:column;padding:clamp(16px,4vw,40px)}
+.tele[hidden]{display:none}
+.tele-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;opacity:.85}
+.tele-body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1000px;margin:0 auto;width:100%}
+.tele-lab{font-weight:800;letter-spacing:.2em;color:var(--gold);font-size:1rem;margin-bottom:14px}
+.tele-txt{font:700 clamp(1.7rem,4.6vw,3.2rem) var(--serif);line-height:1.6}
+.tele-dots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.tele-dots i{width:34px;height:6px;border-radius:6px;background:rgba(255,255,255,.2)}
+.tele-dots i.on{background:var(--gold)}
+.tele-nav{display:flex;gap:12px;justify-content:center}
+.tele-nav .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);font-size:1.05rem;padding:10px 26px}
+.tele-nav .btn.go{background:var(--coral);border-color:var(--coral)}
 
 @media(max-width:900px){
-  .layout{grid-template-columns:1fr;margin-top:12px}
-  .roles{position:static;padding:10px}
-  .role-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
-  .role{flex:0 0 auto;width:auto;scroll-snap-align:start;padding:7px 12px}
-  .role small{display:none}
-  .search{flex:1 1 100%}.search input{width:100%}
+  .split{grid-template-columns:1fr}
+  .slots{position:static;max-height:none;display:flex;overflow-x:auto;padding:6px;gap:4px}
+  .slots h2{display:none}
+  .slot{flex:0 0 auto;width:auto;max-width:210px;background:var(--sand)}
+  .tools input{width:100%}
   .brand p{display:none}
   .row2{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr)}
+  .person small{display:none}
 }
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
 @media print{
-  .topbar,.roles,.stages,.tip,.cue,.toast,.bar .btn,.pager,.footer{display:none!important}
-  .layout{display:block}.panel{box-shadow:none}
+  .top,.who,.journey,.slots,.acts,.pager,.foot-note,.toast,.tele{display:none!important}
+  body{background:#fff}.split{display:block}.reader{border:none;box-shadow:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 
-<header class="topbar">
+<header class="top">
   <div class="brand">
-    <span class="brand-mark" aria-hidden="true">維</span>
+    <span class="seal" aria-hidden="true">維</span>
     <div>
-      <h1>四維高中・暖心招生訪談導航</h1>
-      <p>先聽對方最在意什麼 → 再選說法接住疑問 → 最後約定具體下一步</p>
+      <h1>暖心招生訪談導航</h1>
+      <p>四維高中 · 聽見在意的事，說出安心的話</p>
     </div>
   </div>
   <div class="tools">
-    <label class="search" aria-label="搜尋說法">
-      <input id="searchInput" type="search" placeholder="搜尋全部 480 組說法…" autocomplete="off">
-    </label>
-    <button class="btn" id="fontBtn" type="button" title="切換字體大小">字 <span id="fontLabel">標準</span></button>
-    <button class="btn" id="logBtn" type="button">📋 紀錄 <b id="logCount">0</b></button>
-    <button class="btn primary" id="addBtn" type="button">＋ 新增話術</button>
+    <input id="searchInput" type="search" placeholder="🔍 搜尋全部 480 組說法" aria-label="搜尋說法" autocomplete="off">
+    <button class="chip" id="fontBtn" type="button" title="切換字體大小">字體：<span id="fontLabel">標準</span></button>
+    <button class="chip" id="logBtn" type="button">紀錄 <b id="logCount">0</b></button>
+    <button class="chip solid" id="addBtn" type="button">＋ 新增話術</button>
   </div>
 </header>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<main id="main" class="layout">
-  <aside class="roles" aria-label="選擇訪談對象">
-    <h2 class="step"><span>1</span>訪談對象</h2>
-    <div class="role-list" id="roleList"></div>
-  </aside>
+<section class="who" aria-label="選擇訪談對象">
+  <p class="eyebrow">STEP 1　今天跟誰聊？</p>
+  <div class="people" id="roleList"></div>
+  <p class="whoTip" id="tipBox"></p>
+</section>
 
-  <section class="content">
-    <h2 class="step"><span>2</span>訪談階段</h2>
-    <nav class="stages" id="stageTabs" aria-label="訪談階段"></nav>
+<section class="journey" aria-label="訪談階段">
+  <p class="eyebrow">STEP 2　聊到哪一站？</p>
+  <ol class="route" id="stageTabs"></ol>
+  <p class="cue" id="cueBox"></p>
+</section>
 
-    <div class="tip" id="tipBox"></div>
-    <div class="cue" id="cueBox"></div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 id="panelTitle"></h2>
-          <p id="panelHint"></p>
-        </div>
-        <div id="panelActions"></div>
-      </div>
-      <div id="panelBody"></div>
-    </div>
-  </section>
+<main id="main">
+  <div id="panelBody"></div>
 </main>
 
-<footer class="footer">
+<footer class="foot-note">
   <strong>© 2026 四維高中招生中心 製作｜招生洽詢專線：03-8561455 分機 314、336</strong>
   <p><b>【招生與個資警語】</b>本系統僅供本校招生宣導與訪談參考使用，各項獎助學金、學雜費減免、遠距住校優惠、課程學程與升學輔導措施，均以學校當學年度最新公告及核定實施辦法為準；涉及學生個人資料或訪談紀錄，請依《個人資料保護法》及校內個資資安規範妥善保管，切勿任意外流或作為非招生業務之用途。</p>
 </footer>
+
+<div class="tele" id="tele" hidden role="dialog" aria-modal="true" aria-label="逐句提詞"></div>
 
 <script>
 // 內容來源：四維招生訪談導航網（Google Sites）
@@ -810,168 +832,126 @@ window.SWSH_DATA={
 /* 四維高中・暖心招生訪談導航 — 新版 */
 (function () {
   'use strict';
-  if (!window.SWSH_DATA) { document.getElementById("panelTitle").textContent = "尚未載入話術資料（data.js）"; return; }
+  const $ = id => document.getElementById(id);
+  if (!window.SWSH_DATA) { $('panelBody').innerHTML = '<p class="empty">尚未載入話術資料（data.js）</p>'; return; }
   const { STAGES, ROLES, WARM_CUES_BY_STAGE, CORE_SCRIPTS } = window.SWSH_DATA;
 
-  // ---------- 設定 ----------
   // 若要把老師新增／修改的話術同步到 Google 表單，填入表單 formResponse 網址與欄位 id；留空則只存在本機。
   const FORM = { url: '', entry: { teacher: '', role: '', stage: '', tag: '', text: '', action: '' } };
   const KEY = { custom: 'swsh_v2_custom', logs: 'swsh_v2_logs', font: 'swsh_v2_font', teacher: 'swsh_v2_teacher' };
 
-  // ---------- 儲存 ----------
   const mem = {};
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } };
   const set = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
-  // custom: { [id]: {id, role, stage, tag, text, teacher, updatedAt, added?:true} }
   let custom = get(KEY.custom, {});
   let logs = get(KEY.logs, []);
   const FONTS = [['standard', '標準'], ['large', '大'], ['xlarge', '特大']];
   let fontIdx = Math.max(0, FONTS.findIndex(f => f[0] === get(KEY.font, 'standard')));
 
-  // ---------- 資料組裝 ----------
-  const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const roleOf = id => ROLES.find(r => r.id === id) || ROLES[0];
   const stageOf = id => STAGES.find(s => s.id === id) || STAGES[0];
+  const stageShort = s => s.name.replace(/^\d+\.\s*/, '');
 
-  // 把一格話術拆成「段落」，方便老師邊講邊看
+  // ---------- 資料 ----------
   function build(stageId, roleId, i) {
-    const item = CORE_SCRIPTS[stageId][i];
-    const role = roleOf(roleId);
-    const sNum = STAGES.findIndex(s => s.id === stageId) + 1;
-    const rNum = ROLES.findIndex(r => r.id === roleId) + 1;
+    const item = CORE_SCRIPTS[stageId][i], role = roleOf(roleId);
+    const sNum = STAGES.findIndex(s => s.id === stageId) + 1, rNum = ROLES.findIndex(r => r.id === roleId) + 1;
     const code = `${sNum}-${rNum}-${i + 1}`;
     const parts = [
-      ['開場', role.greeting],
-      ['重點', item.core],
-      ['舉例', item.example],
-      ['接住疑問', role.pain],
-      ['我們的做法', role.promise],
-      ['下一步', item.cta, true],
-      ['收尾', role.ending]
+      ['開場', role.greeting], ['重點', item.core], ['舉例', item.example], ['接住疑問', role.pain],
+      ['我們的做法', role.promise], ['下一步', item.cta, true], ['收尾', role.ending]
     ];
-    const id = `s${sNum}_${rNum}_${i + 1}`;
-    return {
-      id, code, role: roleId, stage: stageId, idx: i,
-      title: item.title, tag: `${code}｜${item.title}`,
-      parts, cta: item.cta, pain: role.pain,
-      text: parts.map(p => p[1]).join(''),
-      teacher: '四維招生中心', builtin: true
-    };
-  }
-
-  function all() {
-    const out = [];
-    STAGES.forEach(s => ROLES.forEach(r => CORE_SCRIPTS[s.id].forEach((_, i) => out.push(withCustom(build(s.id, r.id, i))))));
-    Object.values(custom).filter(c => c.added).forEach(c => out.push(customToItem(c)));
-    return out;
-  }
-  function customToItem(c) {
-    return { id: c.id, code: '自訂', role: c.role, stage: c.stage, title: c.tag, tag: c.tag, parts: [['說法', c.text]], text: c.text, cta: '', teacher: c.teacher, custom: true, updatedAt: c.updatedAt };
+    return { id: `s${sNum}_${rNum}_${i + 1}`, code, role: roleId, stage: stageId, title: item.title, tag: `${code}｜${item.title}`, parts, cta: item.cta, pain: role.pain, text: parts.map(p => p[1]).join(''), teacher: '四維招生中心', builtin: true };
   }
   function withCustom(item) {
     const c = custom[item.id];
     if (!c || c.added) return item;
     return Object.assign({}, item, { tag: c.tag, title: c.tag, text: c.text, parts: [['說法', c.text]], teacher: c.teacher, edited: true, updatedAt: c.updatedAt });
   }
+  const customItem = c => ({ id: c.id, code: '自訂', role: c.role, stage: c.stage, title: c.tag, tag: c.tag, parts: [['說法', c.text]], text: c.text, cta: '', pain: '', teacher: c.teacher, custom: true, updatedAt: c.updatedAt });
+  function all() {
+    const out = [];
+    STAGES.forEach(s => ROLES.forEach(r => CORE_SCRIPTS[s.id].forEach((_, i) => out.push(withCustom(build(s.id, r.id, i))))));
+    Object.values(custom).filter(c => c.added).forEach(c => out.push(customItem(c)));
+    return out;
+  }
   const byId = id => all().find(x => x.id === id);
   const listFor = (role, stage) => all().filter(x => x.role === role && x.stage === stage);
 
-  // ---------- 狀態 ----------
-  const st = { role: 'student', stage: 'icebreak', view: 'grid', sel: null, edit: null, q: '', cueHidden: '' };
+  const st = { role: 'student', stage: 'icebreak', view: 'read', sel: null, edit: null, q: '', tele: null };
 
-  // ---------- 畫面 ----------
   function toast(msg) {
     const t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
-  function renderNav() {
-    $('roleList').innerHTML = ROLES.map(r =>
-      `<button class="role" type="button" data-role="${r.id}" aria-pressed="${r.id === st.role}"><span class="ico">${r.icon}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></button>`).join('');
-    $('stageTabs').innerHTML = STAGES.map(s =>
-      `<button class="stage" type="button" role="tab" data-stage="${s.id}" aria-selected="${s.id === st.stage}">${esc(s.name)}</button>`).join('');
+  // ---------- 畫面 ----------
+  function renderChrome() {
+    const r = roleOf(st.role);
+    $('roleList').innerHTML = ROLES.map(x =>
+      `<button class="person" type="button" data-role="${x.id}" aria-pressed="${x.id === st.role}"><span class="av">${x.icon}</span><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span></button>`).join('');
+    $('tipBox').innerHTML = `<strong>面對${esc(r.name)}的心法：</strong>${esc(r.tip)}`;
+    const cur = STAGES.findIndex(s => s.id === st.stage);
+    $('stageTabs').innerHTML = STAGES.map((s, i) =>
+      `<li class="${i < cur ? 'done' : i === cur ? 'on' : ''}"><button class="stop" type="button" data-stage="${s.id}" ${i === cur ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span><span class="l">${esc(stageShort(s))}</span></button></li>`).join('');
+    $('cueBox').textContent = (WARM_CUES_BY_STAGE[st.stage] || '').replace(/^💛\s*/, '💛 ');
     $('logCount').textContent = logs.length;
     $('fontLabel').textContent = FONTS[fontIdx][1];
     document.body.dataset.font = FONTS[fontIdx][0];
-  }
-
-  function renderHints() {
-    const r = roleOf(st.role);
-    $('tipBox').innerHTML = `<strong>💡 面對【${esc(r.name)}】心法：</strong>${esc(r.tip)}`;
-    const key = `${st.role}_${st.stage}`;
-    const cue = $('cueBox');
-    if (st.view === 'grid' && st.cueHidden !== key) {
-      cue.hidden = false;
-      cue.innerHTML = `<span>${esc(WARM_CUES_BY_STAGE[st.stage] || '')}</span><button type="button" data-act="cue">知道了</button>`;
-    } else cue.hidden = true;
+    const active = $('stageTabs').querySelector('.on');
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
   function render() {
-    renderNav(); renderHints();
-    const title = $('panelTitle'), hint = $('panelHint'), body = $('panelBody'), acts = $('panelActions');
-    acts.innerHTML = '';
-    const r = roleOf(st.role), s = stageOf(st.stage);
+    renderChrome();
+    const body = $('panelBody');
+    if (st.q.trim()) return renderSearch(body);
+    if (st.view === 'editor') return renderEditor(body);
+    if (st.view === 'logs') return renderLogs(body);
+    renderRead(body);
+  }
 
-    if (st.q.trim()) return renderSearch(title, hint, body);
-    if (st.view === 'editor') return renderEditor(title, hint, body);
-    if (st.view === 'logs') return renderLogs(title, hint, body);
-    if (st.view === 'detail') return renderDetail(title, hint, body, r, s);
-
+  function renderRead(body) {
     const list = listFor(st.role, st.stage);
-    title.textContent = `${r.icon} ${r.name} ＞ ${s.name}`;
-    hint.textContent = `共 ${list.length} 個說法方向，點選任一格查看約 1 分鐘的量身說法`;
-    body.innerHTML = `<div class="grid">${list.map((x, n) =>
-      `<button class="card" type="button" data-open="${x.id}">${x.custom ? '<span class="mine">自訂</span>' : x.edited ? '<span class="mine">已修改</span>' : ''}<span class="num">說法 ${n + 1}</span><span class="t">${esc(x.title)}</span><span class="go">查看說法 →</span></button>`).join('')}</div>`;
-  }
-
-  function renderSearch(title, hint, body) {
-    const q = st.q.trim().toLowerCase();
-    const hits = all().filter(x => (x.tag + x.text).toLowerCase().includes(q));
-    title.textContent = `🔍 搜尋「${st.q.trim()}」`;
-    hint.textContent = `找到 ${hits.length} 組；點選可跳到該說法`;
-    const shown = hits.slice(0, 60);
-    body.innerHTML = shown.length ? `<div class="grid">${shown.map(x =>
-      `<button class="card" type="button" data-open="${x.id}" data-jump="1"><span class="num">${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(stageOf(x.stage).name.replace(/^\d+\.\s*/, ''))}</span><span class="t">${esc(x.tag)}</span><span class="go">查看說法 →</span></button>`).join('')}</div>${hits.length > 60 ? `<p class="empty">僅顯示前 60 組，請再縮小關鍵字</p>` : ''}`
-      : `<p class="empty">找不到符合的說法，換個關鍵字試試</p>`;
-  }
-
-  function renderDetail(title, hint, body, r, s) {
-    const x = byId(st.sel);
-    if (!x) { st.view = 'grid'; return render(); }
-    const list = listFor(x.role, x.stage), pos = list.findIndex(i => i.id === x.id);
-    title.textContent = `${r.icon} ${r.name} ＞ ${s.name}`;
-    hint.textContent = `約 ${x.text.length} 字・最近編輯：${x.teacher || '四維招生中心'}${x.updatedAt ? '（' + x.updatedAt + '）' : ''}`;
-    const paras = x.parts.map(p => `<p><span class="lab ${p[2] ? 'hot' : ''}">${esc(p[0])}</span>${esc(p[1])}</p>`).join('');
-    body.innerHTML = `
-      <div class="bar">
-        <div class="grp"><button class="btn" type="button" data-act="back">← 回選單</button><span class="tag">${esc(x.tag)}</span></div>
-        <div class="grp">
-          <button class="btn" type="button" data-act="copy">📋 複製這段話</button>
-          <button class="btn" type="button" data-act="edit">✎ 修改</button>
+    if (!st.sel || !list.some(x => x.id === st.sel)) st.sel = list[0] && list[0].id;
+    const x = list.find(i => i.id === st.sel), pos = list.indexOf(x), r = roleOf(st.role), s = stageOf(st.stage);
+    body.innerHTML = `<div class="split">
+      <nav class="slots" aria-label="說法清單"><h2>${r.icon} ${esc(r.name)}・${esc(stageShort(s))}</h2>
+        ${list.map((it, n) => `<button class="slot" type="button" data-open="${it.id}" aria-current="${it.id === st.sel}"><span class="no">${n + 1}</span><span class="tt">${esc(it.title)}${it.custom ? '<span class="badge">自訂</span>' : it.edited ? '<span class="badge">已改</span>' : ''}</span></button>`).join('')}
+      </nav>
+      <article class="reader">
+        <div class="reader-head">
+          <div><div class="code">${esc(x.code)}</div><h2>${esc(x.title)}</h2><p>約 ${x.text.length} 字・最近編輯：${esc(x.teacher || '四維招生中心')}${x.updatedAt ? '（' + esc(x.updatedAt) + '）' : ''}</p></div>
+          <div class="acts">
+            <button class="btn go" type="button" data-act="tele">▶ 逐句提詞</button>
+            <button class="btn" type="button" data-act="copy">複製全文</button>
+            <button class="btn" type="button" data-act="edit">修改</button>
+          </div>
         </div>
-      </div>
-      <div class="script" id="scriptBox">${paras}</div>
-      ${x.cta || x.pain ? `<div class="guide">
-        ${x.pain ? `<div><strong>接住疑問：</strong>${esc(x.pain)}</div>` : ''}
-        ${x.cta ? `<div><strong>具體下一步：</strong>${esc(x.cta)}</div>` : ''}
-        <div><strong>溫馨提醒：</strong>${esc((WARM_CUES_BY_STAGE[x.stage] || '').replace(/^💛\s*溫暖提示：/, ''))}</div>
-      </div>` : ''}
-      <div class="pager">
-        <button class="btn" type="button" data-act="prev" ${pos <= 0 ? 'disabled' : ''}>← 上一個</button>
-        <span class="hint">${pos + 1} / ${list.length}</span>
-        <button class="btn" type="button" data-act="next" ${pos >= list.length - 1 ? 'disabled' : ''}>下一個 →</button>
-      </div>`;
+        <ol class="flow" id="scriptBox">${x.parts.map(p => `<li class="${p[2] ? 'hot' : ''}"><span class="lab">${esc(p[0])}</span>${esc(p[1])}</li>`).join('')}</ol>
+        ${x.cta ? `<div class="next"><div><strong>具體下一步：</strong>${esc(x.cta)}</div><div><strong>提醒：</strong>${esc((WARM_CUES_BY_STAGE[x.stage] || '').replace(/^💛\s*溫暖提示：/, ''))}</div></div>` : ''}
+        <div class="pager">
+          <button class="btn" type="button" data-act="prev" ${pos <= 0 ? 'disabled' : ''}>← 上一則</button>
+          <span>第 ${pos + 1} 則 / 共 ${list.length} 則</span>
+          <button class="btn" type="button" data-act="next" ${pos >= list.length - 1 ? 'disabled' : ''}>下一則 →</button>
+        </div>
+      </article></div>`;
   }
 
-  function renderEditor(title, hint, body) {
+  function renderSearch(body) {
+    const q = st.q.trim().toLowerCase(), hits = all().filter(x => (x.tag + x.text).toLowerCase().includes(q));
+    body.innerHTML = `<div class="sheet"><h2>搜尋「${esc(st.q.trim())}」</h2><p class="sub">找到 ${hits.length} 組，點選可直接跳到該說法${hits.length > 60 ? '（僅顯示前 60 組）' : ''}</p>
+      ${hits.length ? `<div class="hits">${hits.slice(0, 60).map(x => `<button class="hit" type="button" data-open="${x.id}" data-jump="1"><small>${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(stageShort(stageOf(x.stage)))}</small><b>${esc(x.tag)}</b></button>`).join('')}</div>` : '<p class="empty">找不到符合的說法，換個關鍵字試試</p>'}</div>`;
+  }
+
+  function renderEditor(body) {
     const x = st.edit ? byId(st.edit) : null;
-    title.textContent = x ? '✎ 修改說法' : '＋ 新增實戰話術';
-    hint.textContent = '儲存後只存在這台裝置，並寫入異動紀錄；可到「紀錄」匯出';
     const roleOpts = ROLES.map(r => `<option value="${r.id}" ${(x ? x.role : st.role) === r.id ? 'selected' : ''}>${r.icon} ${esc(r.name)}</option>`).join('');
     const stageOpts = STAGES.map(s => `<option value="${s.id}" ${(x ? x.stage : st.stage) === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
-    body.innerHTML = `<form class="form" id="editForm" novalidate>
+    body.innerHTML = `<div class="sheet"><h2>${x ? '修改說法' : '新增實戰話術'}</h2><p class="sub">儲存後只存在這台裝置，並寫入異動紀錄，可到「紀錄」匯出。</p>
+      <form class="form" id="editForm" novalidate>
       <div class="err" id="formErr" hidden></div>
       <div class="row2">
         <label>老師姓名<input id="fTeacher" value="${esc(get(KEY.teacher, ''))}" placeholder="例如：王老師"></label>
@@ -987,25 +967,21 @@ window.SWSH_DATA={
         ${x && x.custom ? '<button type="button" class="btn danger" data-act="del">刪除</button>' : ''}
         <button type="button" class="btn" data-act="cancel">取消</button>
         <button type="submit" class="btn ok">儲存</button>
-      </div></form>`;
+      </div></form></div>`;
   }
 
   function filteredLogs() {
     const t = ($('logTeacher') || {}).value || '', a = ($('logAction') || {}).value || '', q = (($('logQ') || {}).value || '').toLowerCase();
     return logs.filter(l => (!t || l.teacher === t) && (!a || l.action === a) && (!q || (l.tag + l.text).toLowerCase().includes(q)));
   }
-  function renderLogs(title, hint, body) {
-    title.textContent = '📋 異動紀錄';
-    hint.textContent = `共 ${logs.length} 筆，可匯出 CSV / JSON`;
+  function renderLogs(body) {
     const teachers = [...new Set(logs.map(l => l.teacher).filter(Boolean))];
-    body.innerHTML = `
-      <div class="bar"><button class="btn" type="button" data-act="back">← 返回</button>
-        <div class="grp"><button class="btn" type="button" data-act="csv">匯出 CSV</button><button class="btn" type="button" data-act="json">匯出 JSON</button></div></div>
+    body.innerHTML = `<div class="sheet"><h2>異動紀錄</h2><p class="sub">共 ${logs.length} 筆，可匯出 CSV / JSON。</p>
+      <div class="acts"><button class="btn" type="button" data-act="cancel">← 返回</button><button class="btn" type="button" data-act="csv">匯出 CSV</button><button class="btn" type="button" data-act="json">匯出 JSON</button></div>
       <div class="logbar">
         <select id="logTeacher"><option value="">全部老師</option>${teachers.map(t => `<option>${esc(t)}</option>`).join('')}</select>
         <select id="logAction"><option value="">全部操作</option><option>新增</option><option>修改</option><option>還原</option><option>刪除</option></select>
-        <input id="logQ" type="search" placeholder="搜尋標題或內容">
-      </div><div id="logList"></div>`;
+        <input id="logQ" type="search" placeholder="搜尋標題或內容"></div><div id="logList"></div></div>`;
     ['logTeacher', 'logAction', 'logQ'].forEach(id => $(id).addEventListener('input', drawLogList));
     drawLogList();
   }
@@ -1014,93 +990,91 @@ window.SWSH_DATA={
     $('logList').innerHTML = l.length ? l.map(x => `<div class="log"><div class="log-top"><span class="pill t">${esc(x.teacher || '未署名')}</span><span class="pill a">${esc(x.action)}</span><span class="pill">${esc(x.roleName)}・${esc(x.stageName)}</span><span>${esc(x.time)}</span></div><b>${esc(x.tag)}</b><div>${esc(x.text.length > 120 ? x.text.slice(0, 120) + '…' : x.text)}</div></div>`).join('') : '<p class="empty">目前沒有紀錄</p>';
   }
 
+  // ---------- 逐句提詞 ----------
+  function openTele() {
+    const x = byId(st.sel); if (!x) return;
+    st.tele = { id: x.id, i: 0 }; drawTele(); $('tele').hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeTele() { st.tele = null; $('tele').hidden = true; document.body.style.overflow = ''; }
+  function drawTele() {
+    const x = byId(st.tele.id), p = x.parts[st.tele.i], n = x.parts.length;
+    $('tele').innerHTML = `<div class="tele-top"><span>${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(x.tag)}</span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" type="button" data-act="teleclose">✕ 離開（Esc）</button></div>
+      <div class="tele-body"><div class="tele-lab">${esc(p[0])}　${st.tele.i + 1} / ${n}</div><div class="tele-txt">${esc(p[1])}</div></div>
+      <div class="tele-dots">${x.parts.map((_, k) => `<i class="${k <= st.tele.i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="tele-nav"><button class="btn" type="button" data-act="teleprev" ${st.tele.i === 0 ? 'disabled' : ''}>← 上一句</button><button class="btn go" type="button" data-act="telenext">${st.tele.i === n - 1 ? '完成 ✓' : '下一句 →'}</button></div>`;
+  }
+  function teleStep(d) {
+    const n = byId(st.tele.id).parts.length, i = st.tele.i + d;
+    if (i >= n) return closeTele();
+    if (i >= 0) { st.tele.i = i; drawTele(); }
+  }
+
   // ---------- 動作 ----------
   function addLog(action, x) {
     logs.unshift({ time: new Date().toLocaleString('zh-TW', { hour12: false }), action, teacher: x.teacher, role: x.role, roleName: roleOf(x.role).name, stage: x.stage, stageName: stageOf(x.stage).name, tag: x.tag, text: x.text });
     set(KEY.logs, logs);
-    sendToForm(action, x);
-  }
-  function sendToForm(action, x) {
     if (!FORM.url) return;
-    const fd = new URLSearchParams();
-    const e = FORM.entry;
-    fd.set(e.teacher, x.teacher); fd.set(e.role, roleOf(x.role).name); fd.set(e.stage, stageOf(x.stage).name);
-    fd.set(e.tag, x.tag); fd.set(e.text, x.text); fd.set(e.action, action);
+    const fd = new URLSearchParams(), e = FORM.entry;
+    fd.set(e.teacher, x.teacher); fd.set(e.role, roleOf(x.role).name); fd.set(e.stage, stageOf(x.stage).name); fd.set(e.tag, x.tag); fd.set(e.text, x.text); fd.set(e.action, action);
     fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: fd }).catch(() => {});
   }
-
   function download(name, mime, content) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + content], { type: mime }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-
   function copyText(txt) {
     const done = () => toast('已複製，可直接貼到訊息或講稿');
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback);
-    else fallback();
-    function fallback() {
-      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { toast('複製失敗，請手動選取文字'); } ta.remove();
-    }
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('複製失敗，請手動選取文字'); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
   }
-
+  const clearSearch = () => { st.q = ''; $('searchInput').value = ''; };
   function go(view, extra) { Object.assign(st, { view }, extra || {}); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
   function save(e) {
     e.preventDefault();
-    const teacher = $('fTeacher').value.trim(), tag = $('fTag').value.trim(), text = $('fText').value.trim();
-    const err = $('formErr');
-    if (!teacher || !tag || text.length < 10) {
-      err.hidden = false; err.textContent = !teacher ? '請填寫老師姓名' : !tag ? '請填寫標題' : '說法內容至少 10 個字';
-      return;
-    }
+    const teacher = $('fTeacher').value.trim(), tag = $('fTag').value.trim(), text = $('fText').value.trim(), err = $('formErr');
+    if (!teacher || !tag || text.length < 10) { err.hidden = false; err.textContent = !teacher ? '請填寫老師姓名' : !tag ? '請填寫標題' : '說法內容至少 10 個字'; return; }
     set(KEY.teacher, teacher);
     const base = st.edit ? byId(st.edit) : null;
-    const role = base ? base.role : $('fRole').value, stage = base ? base.stage : $('fStage').value;
-    const updatedAt = new Date().toLocaleDateString('zh-TW');
-    if (base) {
-      custom[base.id] = { id: base.id, role, stage, tag, text, teacher, updatedAt, added: !!base.custom };
-      addLog('修改', custom[base.id]);
-    } else {
-      const id = 'c' + Date.now();
-      custom[id] = { id, role, stage, tag, text, teacher, updatedAt, added: true };
-      addLog('新增', custom[id]);
-      st.role = role; st.stage = stage;
-    }
+    const role = base ? base.role : $('fRole').value, stage = base ? base.stage : $('fStage').value, updatedAt = new Date().toLocaleDateString('zh-TW');
+    let id;
+    if (base) { id = base.id; custom[id] = { id, role, stage, tag, text, teacher, updatedAt, added: !!base.custom }; addLog('修改', custom[id]); }
+    else { id = 'c' + Date.now(); custom[id] = { id, role, stage, tag, text, teacher, updatedAt, added: true }; addLog('新增', custom[id]); }
     set(KEY.custom, custom);
     toast(base ? '已儲存修改' : '已新增話術');
-    st.edit = null; st.q = ''; $('searchInput').value = '';
-    base ? go('detail', { sel: base.id }) : go('grid');
+    go('read', { edit: null, sel: id, role, stage });
   }
 
   // ---------- 事件 ----------
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.role) { Object.assign(st, { role: t.dataset.role, view: 'grid', sel: null, q: '' }); $('searchInput').value = ''; return render(); }
-    if (t.dataset.stage) { Object.assign(st, { stage: t.dataset.stage, view: 'grid', sel: null, q: '' }); $('searchInput').value = ''; return render(); }
+    if (t.dataset.role) { clearSearch(); return go('read', { role: t.dataset.role, sel: null }); }
+    if (t.dataset.stage) { clearSearch(); return go('read', { stage: t.dataset.stage, sel: null }); }
     if (t.dataset.open) {
       const x = byId(t.dataset.open);
-      if (t.dataset.jump) { st.q = ''; $('searchInput').value = ''; st.role = x.role; st.stage = x.stage; }
-      return go('detail', { sel: t.dataset.open });
+      if (t.dataset.jump) { clearSearch(); return go('read', { sel: x.id, role: x.role, stage: x.stage }); }
+      st.sel = x.id; return render();
     }
     const x = st.sel ? byId(st.sel) : null;
     switch (t.dataset.act) {
-      case 'cue': st.cueHidden = `${st.role}_${st.stage}`; return renderHints();
-      case 'back': return go('grid', { sel: null });
+      case 'tele': return openTele();
+      case 'teleclose': return closeTele();
+      case 'teleprev': return teleStep(-1);
+      case 'telenext': return teleStep(1);
       case 'copy': return copyText(x.text);
       case 'edit': return go('editor', { edit: x.id });
-      case 'cancel': return go(st.edit ? 'detail' : 'grid', { edit: null });
+      case 'cancel': return go('read', { edit: null });
       case 'prev': case 'next': {
-        const list = listFor(x.role, x.stage), i = list.findIndex(v => v.id === x.id) + (t.dataset.act === 'next' ? 1 : -1);
-        return list[i] && go('detail', { sel: list[i].id });
+        const list = listFor(x.role, x.stage), n = list[list.findIndex(v => v.id === x.id) + (t.dataset.act === 'next' ? 1 : -1)];
+        return n && go('read', { sel: n.id });
       }
       case 'revert': case 'del': {
         const cur = byId(st.edit), label = t.dataset.act === 'del' ? '刪除' : '還原';
         if (!confirm(`確定要${label}這則話術嗎？`)) return;
-        addLog(label, cur); delete custom[cur.id]; set(KEY.custom, custom);
-        toast(`已${label}`); return t.dataset.act === 'del' ? go('grid', { edit: null, sel: null }) : go('detail', { edit: null, sel: cur.id });
+        addLog(label, cur); delete custom[cur.id]; set(KEY.custom, custom); toast(`已${label}`);
+        return go('read', { edit: null, sel: t.dataset.act === 'del' ? null : cur.id });
       }
       case 'csv': {
         const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
@@ -1111,15 +1085,20 @@ window.SWSH_DATA={
     }
   });
   document.addEventListener('submit', e => { if (e.target.id === 'editForm') save(e); });
-  $('searchInput').addEventListener('input', e => { st.q = e.target.value; if (!st.q.trim() && st.view !== 'grid') st.view = 'grid'; render(); });
-  $('fontBtn').addEventListener('click', () => { fontIdx = (fontIdx + 1) % FONTS.length; set(KEY.font, FONTS[fontIdx][0]); renderNav(); });
-  $('logBtn').addEventListener('click', () => { st.q = ''; $('searchInput').value = ''; go(st.view === 'logs' ? 'grid' : 'logs'); });
-  $('addBtn').addEventListener('click', () => { st.q = ''; $('searchInput').value = ''; go('editor', { edit: null }); });
+  $('searchInput').addEventListener('input', e => { st.q = e.target.value; if (!st.q.trim() && st.view !== 'read') st.view = 'read'; render(); });
+  $('fontBtn').addEventListener('click', () => { fontIdx = (fontIdx + 1) % FONTS.length; set(KEY.font, FONTS[fontIdx][0]); renderChrome(); });
+  $('logBtn').addEventListener('click', () => { clearSearch(); go(st.view === 'logs' ? 'read' : 'logs'); });
+  $('addBtn').addEventListener('click', () => { clearSearch(); go('editor', { edit: null }); });
   document.addEventListener('keydown', e => {
-    if (st.view !== 'detail' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (st.tele) {
+      if (e.key === 'Escape') closeTele();
+      else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); teleStep(1); }
+      else if (e.key === 'ArrowLeft') teleStep(-1);
+      return;
+    }
+    if (st.view !== 'read' || st.q || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === 'ArrowLeft') document.querySelector('[data-act="prev"]:not([disabled])')?.click();
     if (e.key === 'ArrowRight') document.querySelector('[data-act="next"]:not([disabled])')?.click();
-    if (e.key === 'Escape') go('grid', { sel: null });
   });
 
   render();
