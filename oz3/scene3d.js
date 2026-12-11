@@ -83,7 +83,7 @@ function bCity(){const g=new THREE.Group();
  /* 愛心與星星裝飾 */
  [[-9,3.6,'#ff6f8f'],[9,3.6,'#ff6f8f']].forEach(([x,y,c])=>P(g,G.sph(.55,8,6),c,x,y,5.2));
  return g}
-const PINES=['#2e8a62','#3a9a5a','#3c8f7a','#2a7a55'],ROUNDS=['#86c864','#a6d46a','#f4a3bd','#f7c85c','#7cc070','#f0a468'];
+const PINES=['#4f8f74','#5b9c78','#559080','#4a8068'],ROUNDS=['#9fcf86','#b5d98f','#efbccb','#f1d28e','#93c586','#eebb92'];
 let R,SC,CAM,curve,TOKEN,STG={},clock=new THREE.Clock(),RAY=new THREE.Raycaster(),MOUSE=new THREE.Vector2(),yaw=0,zoom=1,ovw=true,camPos=new THREE.Vector3(),camTgt=new THREE.Vector3(),want={off:new THREE.Vector3(),tgt:new THREE.Vector3()},tokT=0,tokGoal=0,GL=false,clouds=[],anim=[];
 const H=(x,z)=>1.3*Math.sin(x*.06+1)*Math.cos(z*.05)+.7*Math.sin(x*.13+z*.09)+.3*Math.sin(z*.21);
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -108,15 +108,15 @@ function init3D(){
  const host=$('stage');
  try{R=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(e){return false}
  R.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(R.domElement);R.domElement.id='cv';
- SC=new THREE.Scene();SC.fog=new THREE.Fog(0xe6f0f5,90,300);
+ SC=new THREE.Scene();SC.fog=new THREE.Fog(0xe4ecf0,180,460);
  CAM=new THREE.PerspectiveCamera(48,1,.5,700);
- SC.add(new THREE.HemisphereLight(0xeaf4ff,0xb09a6a,.85));const sun=new THREE.DirectionalLight(0xfff0c8,.8);sun.position.set(40,70,50);SC.add(sun);
+ SC.add(new THREE.HemisphereLight(0xf2f0ea,0xb9a98a,.78));const sun=new THREE.DirectionalLight(0xfff3df,.55);sun.position.set(40,70,50);SC.add(sun);
  /* 天空 */
- {const g=new THREE.SphereGeometry(400,24,16),cols=[],p=g.attributes.position,top=new THREE.Color('#4aa8ee'),hor=new THREE.Color('#ffeedd');
+ {const g=new THREE.SphereGeometry(400,24,16),cols=[],p=g.attributes.position,top=new THREE.Color('#86bfe8'),hor=new THREE.Color('#f4ebe0');
   for(let i=0;i<p.count;i++){const k=Math.max(0,Math.min(1,p.getY(i)/260));const c=hor.clone().lerp(top,Math.pow(k,.7));cols.push(c.r,c.g,c.b)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));SC.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})))}
  /* 地形 */
- {const g=new THREE.PlaneGeometry(420,360,130,110);g.rotateX(-Math.PI/2);const p=g.attributes.position,cols=[];const c1=new THREE.Color('#a4d36c'),c2=new THREE.Color('#c0e07e'),c3=new THREE.Color('#8cc460');
+ {const g=new THREE.PlaneGeometry(420,360,130,110);g.rotateX(-Math.PI/2);const p=g.attributes.position,cols=[];const c1=new THREE.Color('#b3cf8e'),c2=new THREE.Color('#c4d9a0'),c3=new THREE.Color('#a2c283');
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z)+(Math.abs(x-20)>130||z<-110?Math.pow((Math.max(Math.abs(x-20)-130,0)+Math.max(-z-110,0))/40,1.6)*9:0));const k=(Math.sin(x*.2)+Math.cos(z*.17)+2)/4;const c=c1.clone().lerp(k>.5?c2:c3,Math.abs(k-.5)*1.4);cols.push(c.r,c.g,c.b)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));m.position.set(20,0,-20);SC.add(m);
   /* 位移後世界座標對齊：頂點 x,z 已加上 mesh 位移，所以重算高度用 H(x+20,z-20) */
@@ -128,7 +128,7 @@ function init3D(){
    [[-1,0],[1,1]].forEach(([s,u])=>{const x=p.x+ax*s*1.9,z=p.z+az*s*1.9;pos.push(x,H(x,z)+.09,z);uv.push(u,t*len/3.8);const x2=p.x+ax*s*2.35,z2=p.z+az*s*2.35;pos2.push(x2,H(x2,z2)+.05,z2)});
    if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
   const mk=(pp,m,uvs)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));if(uvs)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const me=new THREE.Mesh(g,m);SC.add(me);return me};
-  const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='#dca532';x.fillRect(0,0,128,128);x.strokeStyle='#b98b2e';x.lineWidth=4;for(let r=0;r<4;r++){const y=r*32;x.beginPath();x.moveTo(0,y);x.lineTo(128,y);x.stroke();for(let c=0;c<3;c++){const xx=(c*42.7+(r%2)*21)%128;x.beginPath();x.moveTo(xx,y);x.lineTo(xx,y+32);x.stroke()}}
+  const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='#e6c068';x.fillRect(0,0,128,128);x.strokeStyle='#c9a24e';x.lineWidth=4;for(let r=0;r<4;r++){const y=r*32;x.beginPath();x.moveTo(0,y);x.lineTo(128,y);x.stroke();for(let c=0;c<3;c++){const xx=(c*42.7+(r%2)*21)%128;x.beginPath();x.moveTo(xx,y);x.lineTo(xx,y+32);x.stroke()}}
   x.fillStyle='#ffffff18';for(let i=0;i<30;i++)x.fillRect(Math.random()*128,Math.random()*128,10,4);
   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=8;
   mk(pos2,new THREE.MeshLambertMaterial({color:0x9a6f1c}),false);mk(pos,new THREE.MeshLambertMaterial({map:tx}),true)}
@@ -138,7 +138,6 @@ function init3D(){
  const E=curve.getPointAt(1),eT=curve.getTangentAt(1),eN=new THREE.Vector3(-eT.z,0,eT.x).normalize();
  const cityP=E.clone().addScaledVector(eT,12).addScaledVector(eN,-3);cityP.y=H(cityP.x,cityP.z);
  const city=bCity();city.position.copy(cityP);city.scale.setScalar(1.25);city.rotation.y=Math.atan2(-eT.x,-eT.z)+Math.PI;SC.add(city);
- {const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xfff0b8,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(70,60,1);sp.position.copy(cityP).add(new THREE.Vector3(0,16,0));SC.add(sp)}
  const endS=STN[8];endS.pos=cityP.clone().add(new THREE.Vector3(-14,17,10));endS.pt=E;endS.tg=eT;endS.n=eN;
  /* 森林與田 */
  buildFoliage(stPos);
@@ -174,8 +173,8 @@ function buildFoliage(clear){
    if(t>.1&&t<.9)put(flower,2.6,9,.6,0)}}
  const D=new THREE.Object3D(),inst=(geo,color,list,fn,count)=>{const m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),list.length);list.forEach((a,i)=>{fn(D,a);D.updateMatrix();m.setMatrixAt(i,D.matrix);m.setColorAt(i,new THREE.Color(typeof color==='function'?color(a):color))});m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;SC.add(m);return m};
  const set=(o,x,y,z,sx=1,sy=1,sz=1,ry=0)=>{o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(0,ry,0)};
- inst(G.cyl(.06,.08,2.2,5),'#5aa24a',corn,(o,a)=>set(o,a[0],H(a[0],a[1])+1.1,a[1],1,.8+a[2]*.4,1));
- inst(G.cone(.55,2.2,5),a=>['#4f9a3a','#5aa84a','#46903a'][Math.floor(a[2]*3)],corn,(o,a)=>set(o,a[0],H(a[0],a[1])+1.3,a[1],1,.8+a[2]*.4,1,a[2]*6));
+ inst(G.cyl(.06,.08,2.2,5),'#86b26a',corn,(o,a)=>set(o,a[0],H(a[0],a[1])+1.1,a[1],1,.8+a[2]*.4,1));
+ inst(G.cone(.55,2.2,5),a=>['#7fae62','#8cb96d','#76a45c'][Math.floor(a[2]*3)],corn,(o,a)=>set(o,a[0],H(a[0],a[1])+1.3,a[1],1,.8+a[2]*.4,1,a[2]*6));
  inst(G.cyl(.12,.09,.7,6),'#f2c94c',corn,(o,a)=>set(o,a[0]+.14,H(a[0],a[1])+1.4+a[2]*.25,a[1],1,1,1));
  const sp=a=>.55+a[2]*.55,sr=a=>.5+a[2]*.5;
  inst(G.cyl(.2,.3,1.4,6),'#7a4a2a',pine,(o,a)=>{const k=sp(a);set(o,a[0],H(a[0],a[1])+.7*k,a[1],k,k,k)});
@@ -183,7 +182,7 @@ function buildFoliage(clear){
  inst(G.cyl(.25,.35,2.2,6),'#7a4a2a',round,(o,a)=>{const k=sr(a);set(o,a[0],H(a[0],a[1])+1.1*k,a[1],k,k,k)});
  [[2.4,3.8,0,1],[1.7,5.2,.5,.8]].forEach(([r,y,dx,kk])=>inst(new THREE.IcosahedronGeometry(r,0),a=>ROUNDS[Math.floor(a[2]*4)],round,(o,a)=>{const k=sr(a)*kk;set(o,a[0]+dx*.4,H(a[0],a[1])+y*sr(a),a[1],k,k*.9,k,a[2]*6)}));
  inst(G.cyl(.03,.03,.7,4),'#3f8f3a',poppy,(o,a)=>set(o,a[0],H(a[0],a[1])+.35,a[1]));
- inst(G.sph(.2,7,6),'#ff4d5e',poppy,(o,a)=>set(o,a[0],H(a[0],a[1])+.78,a[1],1,.8,1));
+ inst(G.sph(.2,7,6),'#ee7380',poppy,(o,a)=>set(o,a[0],H(a[0],a[1])+.78,a[1],1,.8,1));
  inst(G.sph(.13,6,5),a=>['#ffffff','#ffd1e0','#fff29a','#cfe1ff'][Math.floor(a[2]*4)],flower,(o,a)=>set(o,a[0],H(a[0],a[1])+.2,a[1]))}
 function resize(){const h=$('stage');const w=h.clientWidth,hh=h.clientHeight;R.setSize(w,hh);CAM.aspect=w/hh;CAM.updateProjectionMatrix();setView()}
 /* 視角 */
