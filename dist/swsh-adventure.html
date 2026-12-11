@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2a5b">
+<title>四維探險島｜找到屬於你的舞台</title>
+<style>
+:root{
+  --ink:#1d2a5b;--ink2:#33427f;--cream:#fff9ec;--sky:#d9f1ff;
+  --yellow:#ffc83d;--coral:#ff6b5a;--teal:#19b7a6;--purple:#7c5cff;--blue:#4f8bff;--pink:#ff6b9a;
+  --elec:#ffa51f;--it:#4f8bff;--data:#9b6bff;--ec:#ff6b9a;--jp:#ef476f;--food:#1fbf9f;--gen:#8a94a6;
+  --line:#1d2a5b;--shadow:5px 5px 0 var(--ink);
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(#d9f1ff 0,#fff9ec 520px,#fff9ec 100%);line-height:1.65;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+h1,h2,h3{line-height:1.25}
+section{max-width:1180px;margin:0 auto;padding:64px 18px 12px}
+.sec-head{text-align:center;margin-bottom:28px}
+.sec-head .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 16px;font-weight:800;font-size:.8rem;letter-spacing:.12em;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900}
+.sec-head p{color:var(--ink2);margin-top:6px}
+.btn{border:3px solid var(--line);background:#fff;border-radius:16px;padding:10px 22px;font-weight:900;box-shadow:4px 4px 0 var(--ink);transition:.12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.y{background:var(--yellow)}.btn.c{background:var(--coral);color:#fff}.btn.t{background:var(--teal);color:#fff}
+.btn.big{font-size:1.15rem;padding:14px 30px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 16px}
+.hud .logo{font-weight:900;letter-spacing:.06em;display:flex;gap:8px;align-items:center}
+.hud .logo i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--yellow);color:var(--ink)}
+.hud nav{display:flex;gap:4px;flex-wrap:wrap}
+.hud nav a{color:#cfd8ff;text-decoration:none;font-weight:700;font-size:.86rem;padding:3px 10px;border-radius:999px}
+.hud nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.xp{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.86rem}
+.xpbar{width:130px;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.xpbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--coral));border-radius:999px;transition:width .5s}
+.lv{background:var(--yellow);color:var(--ink);border-radius:8px;padding:0 8px}
+#badgeBtn{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;padding:1px 12px;font-weight:800;font-size:.84rem}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:70px 18px 40px;max-width:none;overflow:hidden}
+.hero .in{position:relative;z-index:2;max-width:820px;margin:0 auto}
+.hero .kicker{display:inline-block;background:#fff;border:3px solid var(--line);border-radius:999px;padding:3px 18px;font-weight:800;box-shadow:3px 3px 0 var(--ink);margin-bottom:16px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900;letter-spacing:.04em}
+.hero h1 span{background:linear-gradient(90deg,var(--coral),var(--yellow),var(--teal),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);margin:16px auto 26px;max-width:640px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.fact{background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.fact b{font-size:1.5rem;color:var(--coral);display:block;line-height:1.1}
+.float{position:absolute;font-size:clamp(2rem,5vw,3.4rem);animation:fl 5s ease-in-out infinite;z-index:1;user-select:none}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+.rainbow{height:14px;background:linear-gradient(90deg,#ff6b5a,#ffc83d,#19b7a6,#4f8bff,#7c5cff)}
+
+/* island map */
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.node{position:relative;text-align:center;padding:20px 12px 16px;border-radius:24px;border:3px solid var(--line);background:#fff;box-shadow:var(--shadow);transition:.15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.node:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink)}
+.node .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.4rem;border:3px solid var(--line);background:var(--c,#eee)}
+.node h3{font-size:1.15rem;font-weight:900}
+.node p{font-size:.84rem;color:var(--ink2)}
+.node .st{position:absolute;top:10px;right:12px;font-size:1.3rem}
+.node.done{background:#f1fff9}
+.node.lock{background:#eef0f5;border-style:dashed;box-shadow:none;cursor:default}
+.node.lock:hover{transform:none;box-shadow:none}
+.node.lock .ic{filter:grayscale(1);opacity:.7}
+.prog{display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:20px;font-weight:800}
+.prog .bar{width:min(320px,60vw);height:18px;border:3px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.prog .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--yellow));width:0;transition:width .5s}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,28,70,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.modal.on{display:flex}
+.sheet{background:var(--cream);border:4px solid var(--line);border-radius:28px;box-shadow:8px 8px 0 var(--ink);width:min(820px,100%);margin:auto;overflow:hidden;animation:pop .25s}
+@keyframes pop{from{transform:scale(.9) translateY(20px);opacity:0}}
+.sheet-h{padding:22px 22px 16px;display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--line);background:var(--c)}
+.sheet-h .ic{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:2.3rem;flex:0 0 auto}
+.sheet-h h3{font-size:1.6rem;font-weight:900;flex:1}
+.sheet-h p{font-size:.92rem;font-weight:700}
+.x{border:3px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px;font-size:1.2rem;font-weight:900;flex:0 0 auto}
+.tabs{display:flex;gap:6px;padding:12px 18px 0;flex-wrap:wrap}
+.tab{border:3px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;background:#fff;padding:6px 16px;font-weight:800}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.pane{margin:0 18px 18px;border:3px solid var(--line);border-radius:0 18px 18px 18px;background:#fff;padding:16px 18px}
+.pane h4{margin:6px 0 4px;font-size:1rem;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{background:var(--sky);border:2px solid var(--line);border-radius:999px;padding:2px 13px;font-weight:700;font-size:.92rem}
+.pane ul{padding-left:1.2em}.pane li{margin:5px 0}
+.mission{margin:0 18px 20px;background:var(--yellow);border:3px dashed var(--line);border-radius:18px;padding:12px 16px;font-weight:800;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* quiz */
+.qwrap{max-width:760px;margin:0 auto;padding:26px}
+.qtop{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.qbar{height:14px;background:#e8ecff;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:20px}
+.qbar b{display:block;height:100%;background:var(--coral);width:0;transition:width .4s}
+.q{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:900;margin-bottom:16px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:800;font-size:1.05rem;box-shadow:4px 4px 0 var(--ink);transition:.12s}
+.opt:hover{transform:translate(-2px,-2px);background:#fff7d6}
+.opt .em{font-size:1.7rem}
+.opt.ok{background:#c9f7e5}.opt.no{background:#ffd5d0}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;background:#fff7d6;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700}
+.res{text-align:center;padding:10px}
+.res .role{font-size:.9rem;font-weight:800;letter-spacing:.14em;color:var(--coral)}
+.res h3{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;margin:2px 0}
+.res .big{font-size:4.5rem;line-height:1.1}
+.match{display:grid;gap:8px;max-width:440px;margin:16px auto;text-align:left}
+.match .r{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-weight:800;font-size:.92rem}
+.match .tr{height:16px;background:#e8ecff;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.match .tr b{display:block;height:100%;background:var(--c);width:0;transition:width .8s}
+
+/* clubs */
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.flip{perspective:900px;height:170px;border:none;background:none}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+.flip .f{background:#fff}.flip .f .em{font-size:2.6rem}.flip .f b{font-weight:900}.flip .f small{color:var(--ink2);font-weight:700}
+.flip .b{background:var(--yellow);transform:rotateY(180deg);font-weight:900;font-size:1.02rem}
+.flip .b span{font-size:.8rem;font-weight:700}
+
+/* treasure */
+.tre{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.panel{padding:22px}
+.panel h3{font-size:1.2rem;margin-bottom:10px}
+.f1{margin-bottom:14px}.f1 label.t{display:block;font-weight:900;margin-bottom:5px}
+.f1 select{width:100%;padding:10px 12px;border:3px solid var(--line);border-radius:14px;font:inherit;font-weight:700;background:#fff}
+.f1 .chk{display:flex;gap:10px;align-items:center;font-weight:800;border:3px solid var(--line);border-radius:14px;padding:9px 12px;background:#fff}
+.f1 .chk input{width:22px;height:22px;accent-color:var(--coral)}
+.chest{text-align:center;position:sticky;top:90px}
+.chest .e{font-size:5.5rem;line-height:1;display:inline-block;transition:.3s}
+.chest.open .e{animation:bounce .6s}
+@keyframes bounce{40%{transform:scale(1.4) rotate(-8deg)}70%{transform:scale(.95)}}
+.chest .amt{font-size:clamp(2rem,6vw,3rem);font-weight:900;color:var(--coral);margin:6px 0;min-height:1.3em}
+.chest small{display:block;color:var(--ink2);font-weight:700}
+.note{background:#fff7d6;border:3px dashed var(--line);border-radius:14px;padding:8px 12px;font-size:.85rem;font-weight:700;margin-top:12px;text-align:left}
+
+/* finale */
+.fin{text-align:center;padding:30px 20px}
+.fin .gate{font-size:4rem}
+.fin input{padding:10px 16px;border:3px solid var(--line);border-radius:14px;font:inherit;font-weight:800;text-align:center;width:min(280px,90%);margin:10px 6px}
+#certCv{max-width:100%;border:4px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-top:18px;display:none}
+.contact{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{max-width:1180px;margin:50px auto 40px;padding:0 18px;font-size:.82rem;color:#4a557f}
+footer strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border:3px solid #fff;padding:10px 22px;border-radius:999px;font-weight:800;z-index:300;transition:.3s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:400}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:18px}
+.bd{text-align:center;border:3px solid var(--line);border-radius:18px;padding:12px 6px;background:#fff;font-weight:800;font-size:.86rem}
+.bd .e{font-size:2.2rem;display:block}.bd.off{filter:grayscale(1);opacity:.45}.bd small{font-weight:600;display:block;color:var(--ink2)}
+
+@media(max-width:900px){.map{grid-template-columns:repeat(2,1fr)}.tre{grid-template-columns:1fr}.chest{position:static}.hud nav{display:none}}
+@media(max-width:520px){.map{gap:12px}.node .ic{width:60px;height:60px;font-size:1.9rem}.node{padding:14px 8px 12px}.node p{display:none}.sheet-h h3{font-size:1.25rem}.xpbar{width:70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="logo"><i>維</i>四維探險島</div>
+  <nav aria-label="章節">
+    <a href="#map">探索島嶼</a><a href="#quiz">性格測驗</a><a href="#cert">證照挑戰</a><a href="#club">競技場</a><a href="#chest">獎學金寶箱</a><a href="#finale">終點</a>
+  </nav>
+  <div class="xp"><span class="lv" id="lv">Lv.1</span><div class="xpbar"><b id="xpb"></b></div><span id="xpn">0 XP</span><button id="badgeBtn" type="button">🏅 <span id="bn">0</span>/7</button></div>
+</header>
+<div class="rainbow"></div>
+
+<section class="hero" id="top">
+  <span class="float" style="left:6%;top:18%">🌺</span><span class="float" style="right:7%;top:14%;animation-delay:-1s">🚀</span>
+  <span class="float" style="left:12%;bottom:12%;animation-delay:-2s">🍰</span><span class="float" style="right:12%;bottom:16%;animation-delay:-3s">🏀</span>
+  <div class="in">
+    <span class="kicker">花蓮 · 四維高中</span>
+    <h1>四維<span>探險島</span></h1>
+    <p class="lead">快樂學習，健康成長，取得證照，考上大學。<br>闖關、測驗、開寶箱，找出最適合你的舞台！</p>
+    <div class="cta">
+      <button class="btn y big" data-go="quiz" type="button">🎮 開始冒險</button>
+      <button class="btn big" data-go="map" type="button">🗺 先逛逛島嶼</button>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>6</b>大專業學程</div>
+      <div class="fact"><b>200,000</b>元會考獎學金最高</div>
+      <div class="fact"><b>10+</b>個活力社團</div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="sec-head"><span class="tag">STAGE 1</span><h2>探索島嶼</h2><p>點開每個島，看看這裡學什麼、有什麼設備、學長姊拿過什麼成績</p></div>
+  <div class="prog"><span>探索進度</span><div class="bar"><b id="mapBar"></b></div><span id="mapN">0/6</span></div>
+  <div class="map" id="mapGrid"></div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="tag">STAGE 2</span><h2>你是哪種四維人？</h2><p>7 道題趣味測驗，找出和你最合拍的學程（僅供參考）</p></div>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<section id="cert">
+  <div class="sec-head"><span class="tag">STAGE 3</span><h2>證照大挑戰</h2><p>6 題快問快答，看你認識四維多少！</p></div>
+  <div class="card" id="certBox"></div>
+</section>
+
+<section id="club">
+  <div class="sec-head"><span class="tag">STAGE 4</span><h2>活力競技場</h2><p>管樂、球隊、舞蹈……翻開卡片，看看四維的社團戰績</p></div>
+  <div class="prog"><span>翻牌進度</span><div class="bar"><b id="clubBar"></b></div><span id="clubN">0/10</span></div>
+  <div class="clubs" id="clubGrid"></div>
+</section>
+
+<section id="chest">
+  <div class="sec-head"><span class="tag">STAGE 5</span><h2>獎學金寶箱</h2><p>勾選你的條件，打開寶箱看看可能領到多少</p></div>
+  <div class="tre">
+    <div class="card panel" id="treForm"></div>
+    <div class="card panel chest" id="treRes"><div class="e">🎁</div><div class="amt" id="amt">？</div><small id="amtSub">選好條件，按下「開寶箱」</small><button class="btn t" id="openBtn" type="button" style="margin-top:12px">🔓 開寶箱</button><div class="note" id="treNote"></div></div>
+  </div>
+</section>
+
+<section id="finale">
+  <div class="sec-head"><span class="tag">FINAL</span><h2>抵達終點</h2><p>集滿徽章，領取你的冒險證書</p></div>
+  <div class="card fin" id="finBox"></div>
+</section>
+
+<footer>
+  <strong>四維高級中學　招生洽詢專線：03-8561455 分機 314、336</strong>
+  <p>本網站內容整理自「114年四維高中簡介」。測驗為趣味性質，不代表實際分流或錄取；各項獎助學金、補助與課程措施，均以學校當學年度最新公告及辦法為準。</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="cf"></canvas>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+
+/* ================= 資料（來源：114年四維高中簡介） ================= */
+const PROGS=[
+ {id:'elec',name:'電子技術學程',short:'電子技術',icon:'🔌',c:'#ffa51f',role:'電光工程師',tag:'高科技人才、市場需求最熱門的學程',
+  courses:['通訊電子','視聽電子','數位電子','工業電子','電器修護'],
+  equip:['視聽電子乙丙級、工業電子丙級、儀表電子乙級等四職類國家級檢定場'],
+  up:['國私立大學科大電子工程、光電工程、資訊工程、電腦通訊等學系'],
+  skill:['畢業之前擁有視聽電子、工業電子、電腦硬體裝修等國家技術士檢定證照','花蓮區唯一輔導並考取視聽電子乙級技術士檢定','全國首位女學生羅以涵奪得全國技能競賽北區應用電子冠軍'],
+  mission:'技能任務：畢業前考取多張國家技術士證照'},
+ {id:'it',name:'資訊技術學程',short:'資訊技術',icon:'🤖',c:'#4f8bff',role:'程式冒險者',tag:'世代學子的最佳選擇',
+  courses:['基礎電子','創意專題','資訊介面實驗','程式設計','網頁製作','多媒體製作','機電整合','自動控制','機器人'],
+  equip:['電腦硬體裝修及網路架設國家級檢定場','自動化機電整合及機器人創客學習教室','電腦軟硬體及資訊網路等最新實習設備'],
+  up:['年年考上國立台灣科技大學、台北科技大學、高雄科技大學等頂尖科大'],
+  skill:['通過電腦硬體裝修、網路架設、視聽電子乙丙級專業證照','全國技藝競賽資訊與網路技術職類、電腦維修職種、全國高職學生實務專題製作競賽、全國科展獲得優勝佳績','全國高中職創意發明構思競賽榮獲優等及佳作'],
+  mission:'技能任務：用機器人與程式完成一件創客作品'},
+ {id:'data',name:'資料處理學程',short:'資料處理',icon:'🎬',c:'#9b6bff',role:'數位魔法師',tag:'升學、技能、就業兼顧',
+  courses:['動畫製作','軟體乙級','電腦繪圖','數位商業攝影','微電影實務','程式設計','資料庫','專題製作','會計資訊','經濟學','商業簡報'],
+  equip:['十間高速光纖多媒體網際網路專業教室','國際多媒體影片剪輯認證場','花蓮地方高中職首建虛擬數位攝影棚','國家級合格技能檢定場：電腦軟體應用乙丙級、會計資訊丙級、即測即評檢定場'],
+  up:['年年考上國立台灣科技大學、台北科技大學、高雄科技大學、台北商業大學等一流科技大學'],
+  skill:['全國商業技藝競賽文書處理第一名','全國商業技藝競賽網頁設計、商業簡報、會計資訊金手獎及優勝','全國資訊月電腦競賽年年榮獲全國優勝','乙級證照通過率居冠，傲視東部'],
+  mission:'技能任務：在虛擬攝影棚完成一支微電影'},
+ {id:'ec',name:'電子商務學程',short:'電子商務',icon:'🛒',c:'#ff6b9a',role:'商機獵人',tag:'網路E世代的熱門科系',
+  courses:['電子商務實務','網路商店經營','網路行銷','商業經營實務','商業溝通','多媒體影音','影片剪輯','遊程設計','個性化商品製作'],
+  equip:['電子商務網路商店教室','個性化商品設計專業教室','十間多媒體專業電腦教室','遊程設計認證場'],
+  up:['升學成效請洽學校（簡介該頁以日語學程合併呈現）'],
+  skill:['觀光工廠FACEBOOK創意行銷全國第三名','全國高中職專題製作競賽、多媒體動畫競賽優勝','全國高中職電子商務競賽部落格第一、三名及網頁設計組佳作'],
+  mission:'技能任務：開一間個性化商品實習商店'},
+ {id:'jp',name:'應用日語學程',short:'應用日語',icon:'🎌',c:'#ef476f',role:'跨國使者',tag:'花蓮縣唯一，升學就業加值的熱門學程',
+  courses:['日本文化','日本旅遊','觀光日語','日語導覽','配音實務'],
+  equip:['擁有多媒體、群組互動、語言學習軟體之語言教室'],
+  up:['歷年考取國立台北科技大學、高雄科技大學、台中技術學院、高雄餐旅大學、文藻外語大學等國私立大專院校'],
+  skill:['通過日語能力檢定最高級 N1 及 N2，每位學生畢業前平均能取得二張語言證照','榮獲全國競賽專題製作優勝及日語配音個人獎','辦理日本飲食、祭典舞蹈、浴衣等文化采風活動','每年與日本名城大學附屬高中校際交流，並可申請日本交流協會留學'],
+  mission:'語言任務：畢業前平均取得兩張語言證照'},
+ {id:'food',name:'觀光餐飲學程',short:'觀光餐飲',icon:'🍰',c:'#1fbf9f',role:'美味煉金師',tag:'花蓮觀光立縣，升學就業雙贏的學程',
+  courses:['基本學科及通識課程','職業試探','生涯規劃','餐飲服務丙級','中餐烹飪乙丙級','中式麵食乙丙級','烘焙乙丙級','飲料調製丙級'],
+  equip:['飲料調製教室','中餐實習教室','烘焙實習教室','餐服實習教室','客房實習教室'],
+  up:['年年錄取國立高雄餐旅大學、國立高雄科技大學、國立臺北護理健康大學、國立東華大學、國立屏東科技大學等頂尖大學與科大'],
+  skill:['全國技藝競賽：餐旅服務組榮獲全國金手獎及優勝','全國技藝競賽：烘焙組榮獲全國金手獎及優勝','全國技藝競賽：中餐組榮獲全國優勝','花蓮在地食材，全國廚藝競賽銀牌'],
+  mission:'廚藝任務：取得中餐、烘焙、飲調等技術士證照'}
+];
+const PM=Object.fromEntries(PROGS.map(p=>[p.id,p]));
+
+const CLUBS=[
+ ['⚾','棒球隊','高中棒球聯賽軟式組','全國第一名'],
+ ['🏊','游泳隊','全中運','7金4銀'],
+ ['🏀','女子籃球隊','HBL全國高中籃球聯賽','第一名'],
+ ['🏀','男子籃球隊','花蓮縣運高男組','第一名'],
+ ['🏃','田徑隊','花蓮縣運高男、高女','三金牌'],
+ ['🤼','卡巴迪','113年臺北市中正盃','全國第二名'],
+ ['⚽','足球隊','高中足球聯賽','全國前16強'],
+ ['🎺','管樂社','花蓮縣','優等'],
+ ['💃','原舞社','花蓮縣','特優第一名'],
+ ['🕺','舞感社','舞動青春展自信','國術社、英語話劇社也很活躍']
+];
+
+const QUIZ=[
+ {q:'週末，你最想做什麼？',o:[['🔧','把壞掉的東西拆開研究',{elec:2,it:1}],['🍳','下廚烘焙做點心',{food:3}],['🎞','剪影片、拍照修圖',{data:2,ec:1}],['📺','看日劇動漫、學日文',{jp:3}]]},
+ {q:'小組報告時，你最常擔任？',o:[['💻','技術長：搞定設備和程式',{it:2,elec:1}],['🎤','簡報王：上台說服大家',{ec:2,data:1}],['🎨','美術設計：做出好看的版面',{data:2,ec:1}],['🤝','接待員：照顧每個人',{food:1,jp:2}]]},
+ {q:'如果擁有一種超能力，你選？',o:[['⚡','一眼看出電路哪裡壞掉',{elec:3}],['👾','寫程式讓電腦聽我的',{it:3}],['📦','把商品包裝成熱銷爆款',{ec:3}],['🗣','跟外國人聊天零障礙',{jp:3}]]},
+ {q:'假日出遊，你會去？',o:[['🦾','科技展、機器人展',{it:2,elec:2}],['🏮','夜市，研究老闆怎麼賣',{ec:2,food:1,data:1}],['⛩','日式料理店或祭典體驗',{jp:2,food:1}],['☕','咖啡店、烘焙坊吃甜點',{food:3}]]},
+ {q:'你比較喜歡哪種工作方式？',o:[['🔩','照步驟精準做出作品',{elec:2,data:1}],['📊','整理資料，算得清清楚楚',{data:3}],['💡','自由發想創意點子',{ec:2,it:1,data:1}],['😊','跟人互動、提供服務',{food:1,jp:2,ec:1}]]},
+ {q:'畢業後，你最想？',o:[['🏭','進科技公司當工程師',{elec:2,it:2}],['🗂','做行政、會計、數位內容',{data:3}],['🏪','開店或經營網路品牌',{ec:3}],['🏨','在旅宿餐飲或日本相關行業工作',{food:2,jp:2}]]},
+ {q:'你最想拿到哪張證照？',o:[['📡','電子乙級',{elec:3}],['🖥','電腦軟體應用、網路架設',{it:2,data:1}],['🧾','會計資訊丙級',{data:2,ec:1}],['🥐','烘焙或中餐乙丙級',{food:3}],['🎌','日語檢定 N2',{jp:3}]]}
+];
+
+const TRIVIA=[
+ {q:'哪個學程擁有「花蓮地方高中職首建」的虛擬數位攝影棚？',a:'data',e:'資料處理學程擁有花蓮地方高中職首建虛擬數位攝影棚。'},
+ {q:'「通過日語能力檢定最高級 N1 及 N2」是哪個學程的成績？',a:'jp',e:'應用日語學程，每位學生畢業前平均能取得二張語言證照。'},
+ {q:'「花蓮區唯一輔導並考取視聽電子乙級技術士檢定」的是？',a:'elec',e:'電子技術學程，並設有四職類國家級檢定場。'},
+ {q:'設有飲料調製、烘焙、中餐實習教室的是哪個學程？',a:'food',e:'觀光餐飲學程，還有餐服與客房實習教室。'},
+ {q:'有「自動化機電整合及機器人創客學習教室」的是？',a:'it',e:'資訊技術學程，LEGO 機器人與微控制器專題都在這裡。'},
+ {q:'設有「遊程設計認證場」與個性化商品實習商店的是？',a:'ec',e:'電子商務學程，可以學網路商店經營與遊程設計。'}
+];
+
+const BADGES=[
+ ['🧭','探險家','探索全部 6 個學程島'],['🎯','性格達人','完成性格測驗'],['🏆','證照王','證照挑戰答對 5 題以上'],
+ ['🥇','競技迷','翻開全部社團卡片'],['💰','寶箱獵人','打開獎學金寶箱'],['🎓','冒險家','集滿前 5 個徽章'],['📜','證書持有者','領取冒險證書']
+];
+
+/* ================= 存檔與遊戲狀態 ================= */
+const KEY='swsh_adventure_v1';
+let S={xp:0,seen:{},club:{},keys:{},badges:{},top:null,name:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const LV=[0,40,100,180,280,400];
+function lvOf(){let l=1;LV.forEach((v,i)=>{if(S.xp>=v)l=i+1});return l}
+function hud(){
+  const l=lvOf(),lo=LV[l-1],hi=LV[l]||lo+200;
+  $('lv').textContent='Lv.'+l;$('xpn').textContent=S.xp+' XP';
+  $('xpb').style.width=Math.min(100,((S.xp-lo)/(hi-lo))*100)+'%';
+  $('bn').textContent=Object.keys(S.badges).length;
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function award(key,xp,msg){
+  if(S.keys[key])return false;
+  S.keys[key]=1;const before=lvOf();S.xp+=xp;save();hud();
+  toast('+'+xp+' XP　'+msg);
+  if(lvOf()>before){setTimeout(()=>{toast('🎉 升級了！Lv.'+lvOf());confetti()},1200)}
+  return true;
+}
+function badge(id,msg){
+  if(S.badges[id])return;S.badges[id]=1;save();hud();confetti();
+  setTimeout(()=>toast('🏅 獲得徽章：'+BADGES[id][1]+'！'),400);
+  if(!S.badges[5]&&[0,1,2,3,4].every(i=>S.badges[i]))setTimeout(()=>badge(5),1800);
+  renderFinale();
+}
+
+/* ================= 彩帶 ================= */
+const cv=$('cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(){
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#ff6b5a','#ffc83d','#19b7a6','#4f8bff','#7c5cff','#ff6b9a'];
+  for(let i=0;i<110;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:5+Math.random()*7,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:100+Math.random()*50});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+20);
+  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ================= 島嶼地圖 ================= */
+function renderMap(){
+  const seen=Object.keys(S.seen).length;
+  $('mapGrid').innerHTML=PROGS.map(p=>`<button class="node ${S.seen[p.id]?'done':''}" style="--c:${p.c}" data-prog="${p.id}" type="button"><span class="st">${S.seen[p.id]?'✅':'❓'}</span><span class="ic">${p.icon}</span><h3>${esc(p.short)}</h3><p>${esc(p.tag)}</p></button>`).join('')
+   +`<div class="node lock"><span class="st">🔒</span><span class="ic">📚</span><h3>普通科</h3><p>內容整理中</p></div>
+     <div class="node lock"><span class="st">🔒</span><span class="ic">⚙️</span><h3>電機</h3><p>內容整理中</p></div>`;
+  $('mapBar').style.width=(seen/6*100)+'%';$('mapN').textContent=seen+'/6';
+}
+let curProg=null,curTab='c';
+function openProg(id){
+  const p=PM[id];curProg=p;curTab='c';
+  if(!S.seen[id]){S.seen[id]=1;save();renderMap();award('seen_'+id,10,'探索了「'+p.short+'」');if(Object.keys(S.seen).length===6)badge(0)}
+  drawProg();$('modal').classList.add('on');document.body.style.overflow='hidden';
+}
+function drawProg(){
+  const p=curProg,pane={
+    c:`<h4>📖 特色課程</h4><div class="chips">${p.courses.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`,
+    e:`<h4>🏫 專業設備</h4><ul>${p.equip.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
+    r:`<h4>🎓 升學</h4><ul>${p.up.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>🏅 技能與成績</h4><ul>${p.skill.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+  }[curTab];
+  $('modal').innerHTML=`<div class="sheet"><div class="sheet-h" style="--c:${p.c}"><span class="ic">${p.icon}</span><div style="flex:1"><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p></div><button class="x" data-close type="button" aria-label="關閉">✕</button></div>
+  <div class="tabs" role="tablist">${[['c','特色課程'],['e','專業設備'],['r','升學與成績']].map(t=>`<button class="tab" role="tab" aria-selected="${curTab===t[0]}" data-tab="${t[0]}" type="button">${t[1]}</button>`).join('')}</div>
+  <div class="pane">${pane}</div>
+  <div class="mission"><span>🎯 ${esc(p.mission)}</span><button class="btn c" data-quizgo type="button">看看我適不適合 →</button></div></div>`;
+}
+function closeModal(){$('modal').classList.remove('on');document.body.style.overflow=''}
+
+/* ================= 性格測驗 ================= */
+let qi=0,qs={};
+function renderQuiz(){
+  const b=$('quizBox');
+  if(qi>=QUIZ.length)return renderQuizResult();
+  const Q=QUIZ[qi];
+  b.innerHTML=`<div class="qwrap"><div class="qtop"><span>第 ${qi+1} / ${QUIZ.length} 題</span><span>${Object.keys(S.keys).includes('quiz')?'已完成過・可重測':'完成得 30 XP'}</span></div><div class="qbar"><b style="width:${qi/QUIZ.length*100}%"></b></div>
+  <div class="q">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-qa="${i}" type="button"><span class="em">${o[0]}</span>${esc(o[1])}</button>`).join('')}</div></div>`;
+}
+function renderQuizResult(){
+  const arr=PROGS.map(p=>[p,qs[p.id]||0]).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(arr[0][1],1),top=arr[0][0];
+  S.top=top.id;save();
+  award('quiz',30,'完成性格測驗');badge(1);
+  $('quizBox').innerHTML=`<div class="qwrap res"><div class="role">你的冒險職業</div><div class="big">${top.icon}</div><h3 style="color:${top.c}">${esc(top.role)}</h3>
+   <p>最合拍的是 <b>${esc(top.name)}</b><br>${esc(top.tag)}</p>
+   <div class="match">${arr.map(([p,v])=>`<div class="r"><span>${esc(p.short)}</span><div class="tr"><b style="--c:${p.c};width:0" data-w="${Math.round(v/max*100)}"></b></div><span>${Math.round(v/max*100)}%</span></div>`).join('')}</div>
+   <p style="font-size:.85rem;color:#4a557f">趣味測驗，不代表實際分流，歡迎到校參觀、諮詢。</p>
+   <div class="contact"><button class="btn y" data-prog="${top.id}" type="button">看看「${esc(top.short)}」學什麼</button><button class="btn" data-share type="button">📋 複製結果分享</button><button class="btn" data-requiz type="button">🔄 再測一次</button></div></div>`;
+  setTimeout(()=>document.querySelectorAll('.match b').forEach(b=>b.style.width=b.dataset.w+'%'),60);
+}
+
+/* ================= 證照挑戰 ================= */
+let ti=0,tscore=0,tq=[];
+function startTrivia(){tq=[...TRIVIA].sort(()=>Math.random()-.5);ti=0;tscore=0;renderTrivia()}
+function renderTrivia(){
+  const b=$('certBox');
+  if(!tq.length){b.innerHTML=`<div class="qwrap res"><div class="big">🧠</div><h3>準備好了嗎？</h3><p>6 題猜猜是哪個學程，答對越多 XP 越多！</p><div class="contact"><button class="btn c big" data-tstart type="button">開始挑戰</button></div></div>`;return}
+  if(ti>=tq.length){
+    award('trivia',tscore*8,'證照挑戰完成');if(tscore>=5)badge(2);
+    b.innerHTML=`<div class="qwrap res"><div class="big">${tscore>=5?'🏆':tscore>=3?'👍':'💪'}</div><h3>答對 ${tscore} / ${tq.length} 題</h3><p>${tscore>=5?'你根本是四維達人！':tscore>=3?'不錯喔，再逛逛島嶼會更熟！':'沒關係，去島嶼看看再回來挑戰！'}</p><div class="contact"><button class="btn c" data-tstart type="button">再挑戰一次</button><button class="btn" data-go="map" type="button">去逛島嶼</button></div></div>`;
+    if(tscore>=5)confetti();return;
+  }
+  const T=tq[ti];
+  b.innerHTML=`<div class="qwrap"><div class="qtop"><span>第 ${ti+1} / ${tq.length} 題</span><span>目前答對 ${tscore} 題</span></div><div class="qbar"><b style="width:${ti/tq.length*100}%"></b></div>
+  <div class="q">${esc(T.q)}</div><div class="opts" id="tOpts" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">${PROGS.map(p=>`<button class="opt" data-ta="${p.id}" type="button"><span class="em">${p.icon}</span>${esc(p.short)}</button>`).join('')}</div><div id="tEx"></div></div>`;
+}
+
+/* ================= 社團翻牌 ================= */
+function renderClubs(){
+  $('clubGrid').innerHTML=CLUBS.map((c,i)=>`<button class="flip ${S.club[i]?'on':''}" data-flip="${i}" type="button" aria-label="${esc(c[1])}"><div class="in"><div class="f"><span class="em">${c[0]}</span><b>${esc(c[1])}</b><small>點我翻牌</small></div><div class="b"><div>${esc(c[3])}<br><span>${esc(c[2])}</span></div></div></div></button>`).join('');
+  const n=Object.keys(S.club).length;$('clubBar').style.width=n/CLUBS.length*100+'%';$('clubN').textContent=n+'/'+CLUBS.length;
+}
+
+/* ================= 獎學金寶箱 ================= */
+const SEL={
+ enter:{t:'🎒 入學方式',o:[['都不是／尚未確定',[0,0]],['完全免試早鳥方案',[13000,13000]],['完全免試入學獎學金',[10000,10000]],['免試早鳥入學獎學金',[6000,6000]],['第一志願免試入學獎學金',[3000,3000]]]},
+ exam:{t:'📝 會考成績（擇優請領）',o:[['沒有／不適用',[0,0]],['5B～5B++',[5000,5000]],['1A',[10000,10000]],['2A',[20000,20000]],['3A',[40000,40000]],['4A',[60000,60000]],['5A',[120000,120000]],['5A++',[200000,200000]]]},
+ sport:{t:'🏅 運動成績（擇優請領）',o:[['沒有／不適用',[0,0]],['縣賽績優',[1000,4000]],['全國賽績優',[4000,10000]]]},
+ skill:{t:'🏆 技藝競賽／科展（擇優請領）',o:[['沒有／不適用',[0,0]],['技藝第四～六名、佳作',[2000,5000]],['技藝第三名',[6000,6000]],['技藝第二名',[8000,8000]],['技藝第一名',[10000,10000]],['科展佳作',[5000,5000]],['科展優等',[8000,8000]],['科展特優',[10000,10000]]]},
+ dorm:{t:'🏠 住宿身份',o:[['不住宿／不符合',''],['花東設籍（鳳林以南、崇德以北）一般生','一般生：住宿費一年級免繳，二、三年級半價'],['花東設籍（鳳林以南、崇德以北）原住民學生','原住民學生：扣除政府補助後三年免繳']]}
+};
+function renderTre(){
+  $('treForm').innerHTML=Object.entries(SEL).map(([k,s])=>`<div class="f1"><label class="t" for="s_${k}">${s.t}</label><select id="s_${k}">${s.o.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('')}</select></div>`).join('')
+   +`<div class="f1"><label class="chk"><input type="checkbox" id="s_sib"> 👫 家中有兄弟姊妹也就讀四維（兄弟姊妹獎學金）</label></div>`;
+  $('treNote').innerHTML='⚠️ 估算僅供參考：獎項是否可併領、金額與資格，請以學校當學年度公告為準。簡介註明會考、運動、技藝／科展三項「擇優請領」，所以只取其中最高者。';
+}
+function calc(){
+  const g=k=>SEL[k].o[+$('s_'+k).value];
+  const base=g('enter')[1];
+  const picks=[g('exam')[1],g('sport')[1],g('skill')[1]];
+  const lo=base[0]+Math.max(...picks.map(x=>x[0])),hi=base[1]+Math.max(...picks.map(x=>x[1]));
+  const sib=$('s_sib').checked?5000:0;
+  return {lo:lo+sib,hi:hi+sib,sib,dorm:g('dorm')[1]};
+}
+
+/* ================= 終點 ================= */
+function renderFinale(){
+  const n=Object.keys(S.badges).length;
+  const got=BADGES.slice(0,6).map((b,i)=>`<span title="${esc(b[2])}" style="font-size:2rem;${S.badges[i]?'':'filter:grayscale(1);opacity:.35'}">${b[0]}</span>`).join(' ');
+  const ok=[0,1,2,3,4].every(i=>S.badges[i]);
+  $('finBox').innerHTML=`<div class="gate">${ok?'🏰':'🚪'}</div><h3 style="font-size:1.6rem">${ok?'恭喜抵達終點！':'集滿前 5 個徽章就能領證書'}</h3><p style="margin:6px 0 10px">${got}</p>
+   ${ok?`<div><input id="nm" maxlength="12" placeholder="輸入你的名字" value="${esc(S.name||'')}"><button class="btn y" data-cert type="button">📜 領取冒險證書</button></div><canvas id="certCv" width="1200" height="800"></canvas>`:`<p style="color:#4a557f;font-weight:700">還差：${BADGES.slice(0,5).filter((b,i)=>!S.badges[i]).map(b=>b[0]+b[1]).join('、')||'—'}</p>`}
+   <div class="contact"><a class="btn t" style="text-decoration:none" href="tel:038561455">📞 03-8561455 分機 314、336</a><button class="btn" data-badges type="button">🏅 看全部徽章</button></div>`;
+}
+function drawCert(){
+  const name=$('nm').value.trim()||'未來的四維人';
+  S.name=name;save();
+  award('cert',20,'領取冒險證書');badge(6);   /* 會重畫終點區，所以先處理，再取畫布 */
+  const c=$('certCv'),x=c.getContext('2d');c.style.display='block';
+  const g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,'#fff9ec');g.addColorStop(1,'#d9f1ff');x.fillStyle=g;x.fillRect(0,0,1200,800);
+  x.lineWidth=14;x.strokeStyle='#1d2a5b';x.strokeRect(30,30,1140,740);
+  const rb=x.createLinearGradient(0,0,1200,0);['#ff6b5a','#ffc83d','#19b7a6','#4f8bff','#7c5cff'].forEach((c2,i)=>rb.addColorStop(i/4,c2));x.fillStyle=rb;x.fillRect(60,60,1080,16);
+  x.fillStyle='#1d2a5b';x.textAlign='center';
+  x.font='900 70px "Noto Sans TC","Microsoft JhengHei",sans-serif';x.fillText('四維探險島 冒險證書',600,210);
+  x.font='700 34px "Noto Sans TC","Microsoft JhengHei",sans-serif';x.fillText('茲證明',600,300);
+  x.fillStyle='#ff6b5a';x.font='900 100px "Noto Sans TC","Microsoft JhengHei",sans-serif';x.fillText(name,600,430);
+  x.fillStyle='#1d2a5b';x.font='700 34px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+  const top=S.top?PM[S.top]:null;
+  x.fillText('完成探險，集滿徽章'+(top?'，冒險職業：'+top.role:''),600,520);
+  x.fillText('快樂學習・健康成長・取得證照・考上大學',600,590);
+  x.font='700 28px "Noto Sans TC","Microsoft JhengHei",sans-serif';x.fillText('花蓮縣四維高級中學　'+new Date().toLocaleDateString('zh-TW'),600,700);
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='四維探險島冒險證書.png';a.textContent='';document.body.appendChild(a);a.click();a.remove();
+}
+function showBadges(){
+  $('modal').innerHTML=`<div class="sheet"><div class="sheet-h" style="--c:var(--yellow)"><span class="ic">🏅</span><div style="flex:1"><h3>我的徽章</h3><p>已獲得 ${Object.keys(S.badges).length} / ${BADGES.length}</p></div><button class="x" data-close type="button" aria-label="關閉">✕</button></div>
+  <div class="badges">${BADGES.map((b,i)=>`<div class="bd ${S.badges[i]?'':'off'}"><span class="e">${b[0]}</span>${b[1]}<small>${b[2]}</small></div>`).join('')}</div></div>`;
+  $('modal').classList.add('on');document.body.style.overflow='hidden';
+}
+
+/* ================= 事件 ================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t&&!e.target.classList.contains('modal'))return;
+  if(e.target.classList.contains('modal'))return closeModal();
+  const d=t.dataset;
+  if(d.go){return document.getElementById(d.go).scrollIntoView()}
+  if(d.prog){if($('modal').classList.contains('on'))closeModal();return openProg(d.prog)}
+  if('close' in d)return closeModal();
+  if(d.tab){curTab=d.tab;return drawProg()}
+  if('quizgo' in d){closeModal();return document.getElementById('quiz').scrollIntoView()}
+  if(d.qa!==undefined){const o=QUIZ[qi].o[+d.qa];Object.entries(o[2]).forEach(([k,v])=>qs[k]=(qs[k]||0)+v);qi++;return renderQuiz()}
+  if('requiz' in d){qi=0;qs={};return renderQuiz()}
+  if('share' in d){const top=PM[S.top];const txt='我在「四維探險島」測出的冒險職業是【'+top.role+'】，最合拍的學程：'+top.name+'！來玩玩看：'+location.href.split('#')[0];
+    (navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('已複製，貼給朋友吧！'),()=>{prompt('請複製以下文字',txt)});return}
+  if('tstart' in d){startTrivia();return}
+  if(d.ta){
+    const T=tq[ti],ok=d.ta===T.a;if(ok)tscore++;
+    document.querySelectorAll('#tOpts .opt').forEach(b=>{b.disabled=true;if(b.dataset.ta===T.a)b.classList.add('ok');else if(b===t)b.classList.add('no')});
+    $('tEx').innerHTML=`<div class="explain">${ok?'✅ 答對了！':'❌ 差一點！'}${esc(T.e)}</div><div class="contact"><button class="btn c" data-tnext type="button">${ti+1>=tq.length?'看結果':'下一題 →'}</button></div>`;return}
+  if('tnext' in d){ti++;return renderTrivia()}
+  if(d.flip!==undefined){S.club[d.flip]=1;save();t.classList.add('on');
+    const n=Object.keys(S.club).length;$('clubBar').style.width=n/CLUBS.length*100+'%';$('clubN').textContent=n+'/'+CLUBS.length;
+    award('club_'+d.flip,5,'翻開了社團卡片');if(n===CLUBS.length)badge(3);return}
+  if(t.id==='openBtn'){
+    const r=calc(),box=$('treRes');box.classList.remove('open');void box.offsetWidth;box.classList.add('open');
+    box.querySelector('.e').textContent=r.hi>0?'💰':'🎁';
+    $('amt').textContent=r.hi===0?'0 元':(r.lo===r.hi?fmt(r.hi):fmt(r.lo)+' ～ '+fmt(r.hi))+' 元';
+    $('amtSub').innerHTML=(r.hi?'入學獎學金估算（含兄弟姊妹 '+fmt(r.sib)+' 元）':'選擇條件後再開一次吧！')+(r.dorm?'<br>🏠 '+esc(r.dorm):'');
+    if(r.hi>0){award('chest',20,'打開了獎學金寶箱');badge(4);confetti()}return}
+  if('cert' in d)return drawCert();
+  if('badges' in d)return showBadges();
+  if(t.id==='badgeBtn')return showBadges();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* 初始化 */
+hud();renderMap();renderQuiz();renderTrivia();renderClubs();renderTre();renderFinale();
+$('xpb').style.width='0';hud();
+})();
+</script>
+</body>
+</html>
