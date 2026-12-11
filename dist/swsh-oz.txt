@@ -418,19 +418,19 @@ function init3D(){
  const host=$('stage');
  try{R=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(e){return false}
  R.setPixelRatio(Math.min(devicePixelRatio,2));host.prepend(R.domElement);R.domElement.id='cv';
- SC=new THREE.Scene();SC.fog=new THREE.Fog(0xe4ecf0,180,460);
+ SC=new THREE.Scene();SC.fog=new THREE.Fog(0xcfe6f4,260,620);
  CAM=new THREE.PerspectiveCamera(48,1,.5,700);
  SC.add(new THREE.HemisphereLight(0xf2f0ea,0xb9a98a,.78));const sun=new THREE.DirectionalLight(0xfff3df,.55);sun.position.set(40,70,50);SC.add(sun);
  /* 天空 */
- {const g=new THREE.SphereGeometry(400,24,16),cols=[],p=g.attributes.position,top=new THREE.Color('#86bfe8'),hor=new THREE.Color('#f4ebe0');
-  for(let i=0;i<p.count;i++){const k=Math.max(0,Math.min(1,p.getY(i)/260));const c=hor.clone().lerp(top,Math.pow(k,.7));cols.push(c.r,c.g,c.b)}
+ {const g=new THREE.SphereGeometry(400,24,16),cols=[],p=g.attributes.position,top=new THREE.Color('#4f9fe6'),hor=new THREE.Color('#cfe8f7');
+  for(let i=0;i<p.count;i++){const k=Math.max(0,Math.min(1,p.getY(i)/170));const c=hor.clone().lerp(top,Math.pow(k,.55));cols.push(c.r,c.g,c.b)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));SC.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})))}
  /* 地形 */
  {const g=new THREE.PlaneGeometry(420,360,130,110);g.rotateX(-Math.PI/2);const p=g.attributes.position,cols=[];const c1=new THREE.Color('#b3cf8e'),c2=new THREE.Color('#c4d9a0'),c3=new THREE.Color('#a2c283');
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z)+(Math.abs(x-20)>130||z<-110?Math.pow((Math.max(Math.abs(x-20)-130,0)+Math.max(-z-110,0))/40,1.6)*9:0));const k=(Math.sin(x*.2)+Math.cos(z*.17)+2)/4;const c=c1.clone().lerp(k>.5?c2:c3,Math.abs(k-.5)*1.4);cols.push(c.r,c.g,c.b)}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,H(x,z)+(Math.abs(x-20)>130||z<-110?Math.pow((Math.max(Math.abs(x-20)-130,0)+Math.max(-z-110,0))/40,1.6)*4:0));const k=(Math.sin(x*.2)+Math.cos(z*.17)+2)/4;const c=c1.clone().lerp(k>.5?c2:c3,Math.abs(k-.5)*1.4);cols.push(c.r,c.g,c.b)}
   g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));m.position.set(20,0,-20);SC.add(m);
   /* 位移後世界座標對齊：頂點 x,z 已加上 mesh 位移，所以重算高度用 H(x+20,z-20) */
-  const p2=g.attributes.position;for(let i=0;i<p2.count;i++){const x=p2.getX(i)+20,z=p2.getZ(i)-20;p2.setY(i,H(x,z)+(Math.abs(x-20)>130||z<-110?Math.pow((Math.max(Math.abs(x-20)-130,0)+Math.max(-z-110,0))/40,1.6)*9:0))}g.computeVertexNormals();p2.needsUpdate=true}
+  const p2=g.attributes.position;for(let i=0;i<p2.count;i++){const x=p2.getX(i)+20,z=p2.getZ(i)-20;p2.setY(i,H(x,z)+(Math.abs(x-20)>130||z<-110?Math.pow((Math.max(Math.abs(x-20)-130,0)+Math.max(-z-110,0))/40,1.6)*4:0))}g.computeVertexNormals();p2.needsUpdate=true}
  /* 路 */
  const pts=[[-34,46],[-20,32],[-8,34],[4,20],[14,14],[22,0],[32,-6],[40,-20],[48,-28],[56,-42]].map(([x,z])=>new THREE.Vector3(x,H(x,z)+.1,z));
  curve=new THREE.CatmullRomCurve3(pts,false,'catmullrom',.5);
