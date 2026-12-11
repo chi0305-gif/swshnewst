@@ -8,126 +8,123 @@
 <style>
 :root{
   --ink:#12332e;--jade:#1f7a68;--jade-2:#e3f1ec;
-  --coral:#e8604c;--coral-2:#fdebe7;--gold:#e9b44c;--gold-2:#fff6de;
+  --coral:#e8604c;--coral-2:#fdebe7;--gold:#e9b44c;--gold-2:#fff3c9;
   --sand:#f4efe4;--paper:#fffdf8;--line:#ddd5c3;--muted:#5d6b66;--text:#1b2623;
-  --script:20px;
+  --body:18px;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
-body[data-font="large"]{--script:23px}
-body[data-font="xlarge"]{--script:27px}
+body[data-font="large"]{--body:21px}
+body[data-font="xlarge"]{--body:25px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--sand);color:var(--text);line-height:1.7;-webkit-text-size-adjust:100%;
-  background-image:radial-gradient(circle at 100% 0,#e9dcc0 0,transparent 40%),radial-gradient(circle at 0 100%,#d6eadf 0,transparent 35%);background-attachment:fixed}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:var(--sans);background:var(--sand);color:var(--text);line-height:1.65;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:99;border-radius:8px}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;font-weight:800;color:var(--jade);margin-bottom:10px}
+mark{background:linear-gradient(transparent 55%,var(--gold) 55%);color:inherit;font-weight:800;padding:0 1px}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:var(--ink);color:#f6f1e3}
-.brand{display:flex;gap:14px;align-items:center}
-.seal{display:grid;place-items:center;width:46px;height:46px;background:var(--coral);color:#fff;font:800 1.5rem var(--serif);border-radius:6px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--gold)}
-.brand h1{font:800 1.35rem var(--serif);letter-spacing:.08em}
-.brand p{font-size:.8rem;opacity:.75}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools input{width:240px;padding:8px 16px;border-radius:999px;border:none;background:rgba(255,255,255,.12);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px clamp(14px,3vw,40px);background:var(--ink);color:#f6f1e3}
+.brand{display:flex;gap:12px;align-items:center}
+.seal{display:grid;place-items:center;width:38px;height:38px;background:var(--coral);color:#fff;font:800 1.25rem var(--serif);border-radius:6px;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--gold)}
+.brand h1{font:800 1.15rem var(--serif);letter-spacing:.08em;line-height:1.2}
+.brand p{font-size:.74rem;opacity:.7}
+.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tools input{width:280px;padding:7px 15px;border-radius:999px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:.9rem}
 .tools input::placeholder{color:rgba(255,255,255,.65)}
-.chip{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#f6f1e3;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem;transition:.15s}
+.chip{border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#f6f1e3;border-radius:999px;padding:5px 13px;font-weight:700;font-size:.85rem;transition:.15s}
 .chip:hover{background:rgba(255,255,255,.14)}
+.chip.on{background:#fff;color:var(--ink)}
 .chip.solid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.chip b{background:var(--coral);color:#fff;border-radius:999px;padding:0 8px;margin-left:3px}
-
+.chip b{background:var(--coral);color:#fff;border-radius:999px;padding:0 7px;margin-left:3px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s;z-index:200}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* who */
-.who,.journey{max-width:1240px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0}
-.people{display:flex;gap:10px;flex-wrap:wrap}
-.person{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;transition:.18s}
-.person:hover{border-color:var(--jade);transform:translateY(-2px)}
-.person .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--jade-2);font-size:1.5rem}
-.person b{display:block;font-size:.98rem;line-height:1.25}
-.person small{display:block;font-size:.72rem;color:var(--muted);line-height:1.25}
-.person[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(18,51,46,.3)}
+/* dock: 對象 + 階段（常駐頂端） */
+.dock{position:sticky;top:0;z-index:40;background:rgba(244,239,228,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:8px clamp(14px,3vw,40px) 4px}
+.people{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.people::-webkit-scrollbar{display:none}
+.person{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:3px 14px 3px 4px;font-weight:800;font-size:.95rem;transition:.15s}
+.person .av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--jade-2);font-size:1.2rem}
+.person:hover{border-color:var(--jade)}
+.person[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .person[aria-pressed="true"] .av{background:var(--gold)}
-.person[aria-pressed="true"] small{color:#cfe2dc}
-.whoTip{margin-top:12px;font-size:.94rem;color:#274a43;background:var(--jade-2);border-radius:12px;padding:9px 16px}
-.whoTip strong{color:var(--jade)}
+.route{list-style:none;display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.route::-webkit-scrollbar{display:none}
+.route li{flex:1 0 auto}
+.stop{width:100%;display:flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:700;font-size:.86rem;color:var(--muted);transition:.15s}
+.stop .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sand);font:800 .78rem var(--serif)}
+.stop:hover{border-color:var(--jade)}
+.route li.done .stop{color:var(--jade)}
+.route li.done .n{background:var(--jade);color:#fff}
+.route li.on .stop{background:var(--coral);border-color:var(--coral);color:#fff}
+.route li.on .n{background:#fff;color:var(--coral)}
 
-/* route */
-.route{list-style:none;display:flex;overflow-x:auto;padding:6px 2px 14px;counter-reset:s;scrollbar-width:thin}
-.route li{flex:1 0 118px;position:relative;text-align:center}
-.route li::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;background:var(--line);z-index:0}
-.route li:first-child::before{display:none}
-.route li.done::before,.route li.on::before{background:var(--jade)}
-.stop{position:relative;z-index:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 4px}
-.stop .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);border:3px solid var(--line);font:800 1.05rem var(--serif);color:var(--muted);transition:.2s}
-.stop .l{font-size:.82rem;font-weight:700;line-height:1.35;color:var(--muted)}
-.route li.done .n{background:var(--jade);border-color:var(--jade);color:#fff}
-.route li.on .n{background:var(--coral);border-color:var(--coral);color:#fff;transform:scale(1.18);box-shadow:0 0 0 6px var(--coral-2)}
-.route li.on .l{color:var(--ink)}
-.stop:hover .n{border-color:var(--jade)}
-.cue{margin-top:2px;font-size:.88rem;color:#6b4b08;background:var(--gold-2);border-left:4px solid var(--gold);border-radius:6px;padding:7px 14px}
-.cue:empty{display:none}
+main{max-width:1320px;margin:14px auto 0;padding:0 clamp(14px,3vw,40px)}
 
-/* main split */
-main{max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,4vw,48px)}
-.split{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
-.slots{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:8px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
-.slots h2{font:800 1rem var(--serif);padding:10px 12px 6px;color:var(--ink)}
-.slot{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-radius:12px;padding:9px 10px;transition:.15s}
-.slot:hover{background:var(--jade-2)}
-.slot .no{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--sand);font-weight:800;font-size:.8rem;color:var(--muted)}
-.slot .tt{font-size:.92rem;font-weight:700;line-height:1.4}
-.slot .badge{font-size:.66rem;background:var(--ink);color:#fff;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:middle}
-.slot[aria-current="true"]{background:var(--ink);color:#fff}
-.slot[aria-current="true"] .no{background:var(--gold);color:var(--ink)}
+/* 對象備忘（四格） */
+.brief{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.bcell{background:var(--paper);border:2px solid var(--line);border-top:5px solid var(--jade);border-radius:14px;padding:9px 13px;font-size:.88rem;line-height:1.55}
+.bcell:nth-child(2){border-top-color:var(--coral)}
+.bcell:nth-child(3){border-top-color:var(--gold)}
+.bcell:nth-child(4){border-top-color:var(--ink)}
+.bcell h3{font-size:.74rem;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+.cue{font-size:.86rem;color:#6b4b08;background:var(--gold-2);border-left:4px solid var(--gold);border-radius:6px;padding:6px 13px;margin-bottom:12px}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 2px 10px}
+.listhead h2{font:800 1.3rem var(--serif);color:var(--ink)}
+.listhead span{font-size:.82rem;color:var(--muted)}
 
-.reader{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px);box-shadow:0 14px 40px rgba(18,51,46,.08)}
-.reader-head{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
-.reader-head .code{font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--coral)}
-.reader-head h2{font:800 clamp(1.3rem,2.6vw,1.8rem) var(--serif);color:var(--ink);line-height:1.35}
-.reader-head p{font-size:.84rem;color:var(--muted)}
+/* 要點列：全部攤開 */
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:grid;grid-template-columns:38px 1fr;gap:4px 12px;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--jade);border-radius:14px;padding:12px 14px;transition:box-shadow .2s,border-color .2s}
+.row:hover{box-shadow:0 6px 18px rgba(18,51,46,.1)}
+.row.flash{animation:flash 1.6s}
+@keyframes flash{0%,60%{background:var(--gold-2);border-color:var(--gold)}100%{}}
+.row .no{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font:800 1rem var(--serif)}
+.row h3{font-size:1.02rem;line-height:1.4;color:var(--ink);align-self:center}
+.row .body{grid-column:1/-1;display:grid;gap:6px;margin-top:4px}
+.core{font-size:var(--body);font-weight:600;line-height:1.7}
+.ex{font-size:calc(var(--body) - 3px);color:var(--muted);line-height:1.6}
+.ex b,.cta b{display:inline-block;font-size:.72em;font-weight:800;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.ex b{background:var(--jade-2);color:var(--jade)}
+.cta{font-size:calc(var(--body) - 2px);font-weight:700;background:var(--coral-2);border-radius:10px;padding:6px 11px;color:#8c2d1c}
+.cta b{background:var(--coral);color:#fff}
+.racts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:700;color:var(--muted);transition:.15s}
+.mini:hover{border-color:var(--jade);color:var(--jade)}
+.badge{font-size:.66rem;background:var(--coral);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle}
+
+/* 口袋總覽 */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mcard{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 14px 12px;break-inside:avoid}
+.mcard h3{display:flex;align-items:center;gap:8px;font:800 1.05rem var(--serif);color:var(--ink);margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--sand)}
+.mcard h3 span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font-size:.85rem}
+.mcard ol{list-style:none}
+.mcard li button{display:flex;gap:8px;text-align:left;width:100%;background:none;border:none;border-radius:8px;padding:3px 6px;font-size:.9rem;line-height:1.45}
+.mcard li button:hover{background:var(--jade-2)}
+.mcard li i{font-style:normal;flex:0 0 auto;color:var(--coral);font-weight:800;min-width:1.2em}
+
+/* sheet / forms / logs */
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,28px)}
+.sheet>h2{font:800 1.4rem var(--serif);color:var(--ink)}
+.sheet>p.sub{color:var(--muted);font-size:.86rem;margin-bottom:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:7px 14px;font-weight:700;font-size:.9rem;transition:.15s}
 .btn:hover{border-color:var(--jade);color:var(--jade)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.go{background:var(--coral);border-color:var(--coral);color:#fff}
-.btn.go:hover{background:#cf4a37;color:#fff}
 .btn.ok{background:var(--jade);border-color:var(--jade);color:#fff}
 .btn.danger{color:#b3261e;border-color:#efc2bd}
-
-.flow{list-style:none;position:relative;padding-left:30px;font-size:var(--script);line-height:1.9}
-.flow::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--jade),var(--gold));border-radius:3px}
-.flow li{position:relative;padding:8px 0 14px}
-.flow li::before{content:"";position:absolute;left:-28px;top:19px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:4px solid var(--jade)}
-.flow li.hot::before{border-color:var(--coral);background:var(--coral)}
-.flow .lab{display:block;font-size:.62em;font-weight:800;letter-spacing:.12em;color:var(--jade);line-height:1.5}
-.flow li.hot .lab{color:var(--coral)}
-.flow li.hot{background:var(--coral-2);margin-left:-10px;padding-left:10px;border-radius:0 12px 12px 0}
-.next{margin-top:18px;display:grid;gap:8px;background:var(--gold-2);border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:.95rem}
-.next strong{color:#8a5a00}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:.86rem}
-
-/* generic panel (editor/logs/search) */
-.sheet{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,30px)}
-.sheet>h2{font:800 1.4rem var(--serif);color:var(--ink)}
-.sheet>p.sub{color:var(--muted);font-size:.86rem;margin-bottom:16px}
 .form{display:grid;gap:12px;max-width:780px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form label{font-weight:700;font-size:.9rem;display:grid;gap:4px}
+.form small{font-weight:400;color:var(--muted)}
 .form input,.form select,.form textarea{border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;width:100%}
-.form textarea{min-height:220px;resize:vertical;line-height:1.75}
+.form textarea{min-height:84px;resize:vertical;line-height:1.7}
 .err{background:#fdecec;border:1.5px solid #f2b4b0;color:#b3261e;padding:8px 12px;border-radius:10px;font-weight:700}
 .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.hit{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;transition:.15s}
-.hit:hover{border-color:var(--coral)}
-.hit small{display:block;color:var(--coral);font-weight:800;font-size:.74rem}
-.hit b{font-size:.95rem;line-height:1.4}
 .logbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .logbar select,.logbar input{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
 .log{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;background:#fff}
@@ -135,16 +132,15 @@ main{max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,4vw,48px)}
 .pill{background:var(--sand);border-radius:6px;padding:1px 8px;font-weight:700}
 .pill.t{background:var(--ink);color:#fff}.pill.a{background:var(--coral-2);color:#b3402f}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
-
-.foot-note{max-width:1240px;margin:26px auto 90px;padding:0 clamp(16px,4vw,48px);font-size:.8rem;color:#4b5a55}
+.foot-note{max-width:1320px;margin:26px auto 60px;padding:0 clamp(14px,3vw,40px);font-size:.8rem;color:#4b5a55}
 .foot-note strong{color:var(--ink)}
 
-/* teleprompter */
+/* 提詞 */
 .tele{position:fixed;inset:0;z-index:300;background:var(--ink);color:#f6f1e3;display:flex;flex-direction:column;padding:clamp(16px,4vw,40px)}
 .tele[hidden]{display:none}
 .tele-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;opacity:.85}
 .tele-body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1000px;margin:0 auto;width:100%}
-.tele-lab{font-weight:800;letter-spacing:.2em;color:var(--gold);font-size:1rem;margin-bottom:14px}
+.tele-lab{font-weight:800;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
 .tele-txt{font:700 clamp(1.7rem,4.6vw,3.2rem) var(--serif);line-height:1.6}
 .tele-dots{display:flex;gap:8px;justify-content:center;margin:10px 0}
 .tele-dots i{width:34px;height:6px;border-radius:6px;background:rgba(255,255,255,.2)}
@@ -153,19 +149,23 @@ main{max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,4vw,48px)}
 .tele-nav .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);font-size:1.05rem;padding:10px 26px}
 .tele-nav .btn.go{background:var(--coral);border-color:var(--coral)}
 
-@media(max-width:900px){
-  .split{grid-template-columns:1fr}
-  .slots{position:static;max-height:none;display:flex;overflow-x:auto;padding:6px;gap:4px}
-  .slots h2{display:none}
-  .slot{flex:0 0 auto;width:auto;max-width:210px;background:var(--sand)}
-  .tools input{width:100%}
-  .brand p{display:none}
+@media(max-width:1000px){.rows{grid-template-columns:1fr}.brief{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  html{scroll-padding-top:110px}
+  .tools input{width:100%}.brand p{display:none}
+  .brief{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
-  .person small{display:none}
+  .dock{position:static}
 }
 @media print{
-  .top,.who,.journey,.slots,.acts,.pager,.foot-note,.toast,.tele{display:none!important}
-  body{background:#fff}.split{display:block}.reader{border:none;box-shadow:none}
+  @page{size:A4;margin:10mm}
+  .top,.dock,.toast,.tele,.foot-note,.racts,.cue{display:none!important}
+  body{background:#fff;font-size:11px}
+  main{max-width:none;padding:0}
+  .map{grid-template-columns:repeat(2,1fr);gap:6px}
+  .mcard{border-width:1px;padding:5px 8px}.mcard li button{font-size:10.5px;padding:1px 3px}
+  .rows{grid-template-columns:1fr 1fr;gap:6px}.row{break-inside:avoid;padding:6px 8px}
+  .core{font-size:11px}.ex{font-size:9.5px}.cta{font-size:10px}
 }
 </style>
 </head>
@@ -175,36 +175,25 @@ main{max-width:1240px;margin:14px auto 0;padding:0 clamp(16px,4vw,48px)}
 <header class="top">
   <div class="brand">
     <span class="seal" aria-hidden="true">維</span>
-    <div>
-      <h1>暖心招生訪談導航</h1>
-      <p>四維高中 · 聽見在意的事，說出安心的話</p>
-    </div>
+    <div><h1>暖心招生訪談導航</h1><p>四維高中 · 現場速查</p></div>
   </div>
   <div class="tools">
-    <input id="searchInput" type="search" placeholder="🔍 搜尋全部 480 組說法" aria-label="搜尋說法" autocomplete="off">
-    <button class="chip" id="fontBtn" type="button" title="切換字體大小">字體：<span id="fontLabel">標準</span></button>
+    <input id="searchInput" type="search" placeholder="🔍 問題關鍵字，例如：學費、住宿、證照" aria-label="搜尋說法" autocomplete="off">
+    <button class="chip" id="mapBtn" type="button">📑 口袋總覽</button>
+    <button class="chip" id="fontBtn" type="button" title="切換字體大小">字：<span id="fontLabel">標準</span></button>
     <button class="chip" id="logBtn" type="button">紀錄 <b id="logCount">0</b></button>
-    <button class="chip solid" id="addBtn" type="button">＋ 新增話術</button>
+    <button class="chip solid" id="addBtn" type="button">＋ 新增</button>
   </div>
 </header>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section class="who" aria-label="選擇訪談對象">
-  <p class="eyebrow">STEP 1　今天跟誰聊？</p>
+<nav class="dock" aria-label="選擇對象與階段">
   <div class="people" id="roleList"></div>
-  <p class="whoTip" id="tipBox"></p>
-</section>
-
-<section class="journey" aria-label="訪談階段">
-  <p class="eyebrow">STEP 2　聊到哪一站？</p>
   <ol class="route" id="stageTabs"></ol>
-  <p class="cue" id="cueBox"></p>
-</section>
+</nav>
 
-<main id="main">
-  <div id="panelBody"></div>
-</main>
+<main id="main"><div id="panelBody"></div></main>
 
 <footer class="foot-note">
   <strong>© 2026 四維高中招生中心 製作｜招生洽詢專線：03-8561455 分機 314、336</strong>
@@ -829,7 +818,7 @@ window.SWSH_DATA={
 };
 </script>
 <script>
-/* 四維高中・暖心招生訪談導航 — 新版 */
+/* 四維高中・暖心招生訪談導航 — 現場速查版 */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -838,7 +827,7 @@ window.SWSH_DATA={
 
   // 若要把老師新增／修改的話術同步到 Google 表單，填入表單 formResponse 網址與欄位 id；留空則只存在本機。
   const FORM = { url: '', entry: { teacher: '', role: '', stage: '', tag: '', text: '', action: '' } };
-  const KEY = { custom: 'swsh_v2_custom', logs: 'swsh_v2_logs', font: 'swsh_v2_font', teacher: 'swsh_v2_teacher' };
+  const KEY = { custom: 'swsh_v3_custom', logs: 'swsh_v3_logs', font: 'swsh_v3_font', teacher: 'swsh_v3_teacher' };
 
   const mem = {};
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } };
@@ -854,54 +843,54 @@ window.SWSH_DATA={
   const stageOf = id => STAGES.find(s => s.id === id) || STAGES[0];
   const stageShort = s => s.name.replace(/^\d+\.\s*/, '');
 
+  // 重點標色：數字＋單位、「關鍵詞」
+  const KEYRE = /(「[^」]{1,26}」|\d+(?:[.,]\d+)?\s?(?:人以下|人|％|%|年|名|分鐘|分|元|萬|個|項|大|科|班|學程|小時|期|學期|次|倍)?|擇一|免試|免費|減免|獎學金|獎助學金|住宿|證照|升學|就業|不限|可同時)/g;
+  function hl(text) {
+    return String(text == null ? '' : text).split(KEYRE).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+  }
+  function hlq(text, q) {
+    if (!q) return hl(text);
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return String(text).split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+  }
+
   // ---------- 資料 ----------
   function build(stageId, roleId, i) {
-    const item = CORE_SCRIPTS[stageId][i], role = roleOf(roleId);
+    const it = CORE_SCRIPTS[stageId][i];
     const sNum = STAGES.findIndex(s => s.id === stageId) + 1, rNum = ROLES.findIndex(r => r.id === roleId) + 1;
-    const code = `${sNum}-${rNum}-${i + 1}`;
-    const parts = [
-      ['開場', role.greeting], ['重點', item.core], ['舉例', item.example], ['接住疑問', role.pain],
-      ['我們的做法', role.promise], ['下一步', item.cta, true], ['收尾', role.ending]
-    ];
-    return { id: `s${sNum}_${rNum}_${i + 1}`, code, role: roleId, stage: stageId, title: item.title, tag: `${code}｜${item.title}`, parts, cta: item.cta, pain: role.pain, text: parts.map(p => p[1]).join(''), teacher: '四維招生中心', builtin: true };
+    return { id: `s${sNum}_${rNum}_${i + 1}`, no: i + 1, role: roleId, stage: stageId, title: it.title, core: it.core, example: it.example, cta: it.cta, teacher: '四維招生中心', builtin: true };
   }
-  function withCustom(item) {
-    const c = custom[item.id];
-    if (!c || c.added) return item;
-    return Object.assign({}, item, { tag: c.tag, title: c.tag, text: c.text, parts: [['說法', c.text]], teacher: c.teacher, edited: true, updatedAt: c.updatedAt });
-  }
-  const customItem = c => ({ id: c.id, code: '自訂', role: c.role, stage: c.stage, title: c.tag, tag: c.tag, parts: [['說法', c.text]], text: c.text, cta: '', pain: '', teacher: c.teacher, custom: true, updatedAt: c.updatedAt });
   function all() {
     const out = [];
-    STAGES.forEach(s => ROLES.forEach(r => CORE_SCRIPTS[s.id].forEach((_, i) => out.push(withCustom(build(s.id, r.id, i))))));
-    Object.values(custom).filter(c => c.added).forEach(c => out.push(customItem(c)));
+    STAGES.forEach(s => ROLES.forEach(r => CORE_SCRIPTS[s.id].forEach((_, i) => {
+      const b = build(s.id, r.id, i), c = custom[b.id];
+      out.push(c && !c.added ? Object.assign(b, { title: c.title, core: c.core, example: c.example, cta: c.cta, teacher: c.teacher, updatedAt: c.updatedAt, edited: true }) : b);
+    })));
+    Object.values(custom).filter(c => c.added).forEach(c => out.push(Object.assign({}, c, { custom: true, no: '＋' })));
     return out;
   }
   const byId = id => all().find(x => x.id === id);
   const listFor = (role, stage) => all().filter(x => x.role === role && x.stage === stage);
+  const copyLine = x => `【${x.title}】${x.core}${x.example ? '\n例：' + x.example : ''}${x.cta ? '\n→ 下一步：' + x.cta : ''}`;
+  const fullScript = x => { const r = roleOf(x.role); return [['開場', r.greeting], ['重點', x.core], ['舉例', x.example], ['接住疑問', r.pain], ['我們的做法', r.promise], ['下一步', x.cta], ['收尾', r.ending]].filter(p => p[1]); };
 
-  const st = { role: 'student', stage: 'icebreak', view: 'read', sel: null, edit: null, q: '', tele: null };
+  const st = { role: 'student', stage: 'icebreak', view: 'list', edit: null, q: '', tele: null };
 
   function toast(msg) {
     const t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
   // ---------- 畫面 ----------
   function renderChrome() {
-    const r = roleOf(st.role);
-    $('roleList').innerHTML = ROLES.map(x =>
-      `<button class="person" type="button" data-role="${x.id}" aria-pressed="${x.id === st.role}"><span class="av">${x.icon}</span><span><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></span></button>`).join('');
-    $('tipBox').innerHTML = `<strong>面對${esc(r.name)}的心法：</strong>${esc(r.tip)}`;
+    $('roleList').innerHTML = ROLES.map(x => `<button class="person" type="button" data-role="${x.id}" title="${esc(x.sub)}" aria-pressed="${x.id === st.role}"><span class="av">${x.icon}</span>${esc(x.name)}</button>`).join('');
     const cur = STAGES.findIndex(s => s.id === st.stage);
-    $('stageTabs').innerHTML = STAGES.map((s, i) =>
-      `<li class="${i < cur ? 'done' : i === cur ? 'on' : ''}"><button class="stop" type="button" data-stage="${s.id}" ${i === cur ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span><span class="l">${esc(stageShort(s))}</span></button></li>`).join('');
-    $('cueBox').textContent = (WARM_CUES_BY_STAGE[st.stage] || '').replace(/^💛\s*/, '💛 ');
+    $('stageTabs').innerHTML = STAGES.map((s, i) => `<li class="${st.view === 'map' ? '' : i < cur ? 'done' : i === cur ? 'on' : ''}"><button class="stop" type="button" data-stage="${s.id}"><span class="n">${i + 1}</span>${esc(stageShort(s))}</button></li>`).join('');
     $('logCount').textContent = logs.length;
     $('fontLabel').textContent = FONTS[fontIdx][1];
+    $('mapBtn').classList.toggle('on', st.view === 'map');
+    $('mapBtn').textContent = st.view === 'map' ? '← 回速查' : '📑 口袋總覽';
     document.body.dataset.font = FONTS[fontIdx][0];
-    const active = $('stageTabs').querySelector('.on');
-    if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
   function render() {
@@ -910,66 +899,68 @@ window.SWSH_DATA={
     if (st.q.trim()) return renderSearch(body);
     if (st.view === 'editor') return renderEditor(body);
     if (st.view === 'logs') return renderLogs(body);
-    renderRead(body);
+    if (st.view === 'map') return renderMap(body);
+    renderList(body);
   }
 
-  function renderRead(body) {
-    const list = listFor(st.role, st.stage);
-    if (!st.sel || !list.some(x => x.id === st.sel)) st.sel = list[0] && list[0].id;
-    const x = list.find(i => i.id === st.sel), pos = list.indexOf(x), r = roleOf(st.role), s = stageOf(st.stage);
-    body.innerHTML = `<div class="split">
-      <nav class="slots" aria-label="說法清單"><h2>${r.icon} ${esc(r.name)}・${esc(stageShort(s))}</h2>
-        ${list.map((it, n) => `<button class="slot" type="button" data-open="${it.id}" aria-current="${it.id === st.sel}"><span class="no">${n + 1}</span><span class="tt">${esc(it.title)}${it.custom ? '<span class="badge">自訂</span>' : it.edited ? '<span class="badge">已改</span>' : ''}</span></button>`).join('')}
-      </nav>
-      <article class="reader">
-        <div class="reader-head">
-          <div><div class="code">${esc(x.code)}</div><h2>${esc(x.title)}</h2><p>約 ${x.text.length} 字・最近編輯：${esc(x.teacher || '四維招生中心')}${x.updatedAt ? '（' + esc(x.updatedAt) + '）' : ''}</p></div>
-          <div class="acts">
-            <button class="btn go" type="button" data-act="tele">▶ 逐句提詞</button>
-            <button class="btn" type="button" data-act="copy">複製全文</button>
-            <button class="btn" type="button" data-act="edit">修改</button>
-          </div>
-        </div>
-        <ol class="flow" id="scriptBox">${x.parts.map(p => `<li class="${p[2] ? 'hot' : ''}"><span class="lab">${esc(p[0])}</span>${esc(p[1])}</li>`).join('')}</ol>
-        ${x.cta ? `<div class="next"><div><strong>具體下一步：</strong>${esc(x.cta)}</div><div><strong>提醒：</strong>${esc((WARM_CUES_BY_STAGE[x.stage] || '').replace(/^💛\s*溫暖提示：/, ''))}</div></div>` : ''}
-        <div class="pager">
-          <button class="btn" type="button" data-act="prev" ${pos <= 0 ? 'disabled' : ''}>← 上一則</button>
-          <span>第 ${pos + 1} 則 / 共 ${list.length} 則</span>
-          <button class="btn" type="button" data-act="next" ${pos >= list.length - 1 ? 'disabled' : ''}>下一則 →</button>
-        </div>
-      </article></div>`;
+  function rowHtml(x, q) {
+    return `<article class="row" id="row-${x.id}"><span class="no">${x.no}</span><h3>${q ? hlq(x.title, q) : esc(x.title)}${x.custom ? '<span class="badge">自訂</span>' : x.edited ? '<span class="badge">已改</span>' : ''}</h3>
+      <div class="body"><p class="core">${hlq(x.core, q)}</p>
+      ${x.example ? `<p class="ex"><b>例</b>${hlq(x.example, q)}</p>` : ''}
+      ${x.cta ? `<p class="cta"><b>下一步</b>${hlq(x.cta, q)}</p>` : ''}</div>
+      <div class="racts"><button class="mini" type="button" data-act="copy" data-id="${x.id}">複製</button><button class="mini" type="button" data-act="tele" data-id="${x.id}">▶ 完整講稿</button><button class="mini" type="button" data-act="edit" data-id="${x.id}">修改</button></div></article>`;
+  }
+
+  function renderList(body) {
+    const r = roleOf(st.role), s = stageOf(st.stage), list = listFor(st.role, st.stage);
+    const cue = (WARM_CUES_BY_STAGE[st.stage] || '').replace(/^💛\s*溫暖提示：/, '');
+    body.innerHTML = `
+      <div class="brief">
+        <div class="bcell"><h3>① 開場一句</h3>${esc(r.greeting)}</div>
+        <div class="bcell"><h3>② ${esc(r.name)}在意的事</h3>${esc(r.pain)}</div>
+        <div class="bcell"><h3>③ 我們的回應</h3>${esc(r.promise)}</div>
+        <div class="bcell"><h3>④ 收尾約定</h3>${esc(r.ending)}</div>
+      </div>
+      <p class="cue">💛 ${esc(cue)}</p>
+      <div class="listhead"><h2>${r.icon} ${esc(r.name)} ＞ ${esc(s.name)}</h2><span>${list.length} 個要點・重點已標色・👆 面對${esc(r.name)}：${esc(r.tip)}</span></div>
+      <div class="rows">${list.map(x => rowHtml(x)).join('')}</div>`;
   }
 
   function renderSearch(body) {
-    const q = st.q.trim().toLowerCase(), hits = all().filter(x => (x.tag + x.text).toLowerCase().includes(q));
-    body.innerHTML = `<div class="sheet"><h2>搜尋「${esc(st.q.trim())}」</h2><p class="sub">找到 ${hits.length} 組，點選可直接跳到該說法${hits.length > 60 ? '（僅顯示前 60 組）' : ''}</p>
-      ${hits.length ? `<div class="hits">${hits.slice(0, 60).map(x => `<button class="hit" type="button" data-open="${x.id}" data-jump="1"><small>${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(stageShort(stageOf(x.stage)))}</small><b>${esc(x.tag)}</b></button>`).join('')}</div>` : '<p class="empty">找不到符合的說法，換個關鍵字試試</p>'}</div>`;
+    const q = st.q.trim(), ql = q.toLowerCase();
+    const hits = all().filter(x => (x.title + x.core + x.example + x.cta).toLowerCase().includes(ql));
+    // 同一階段的相同題目在各對象間內容相同，預設只顯示目前對象，其餘折疊為對象標籤
+    const mine = hits.filter(x => x.role === st.role), others = hits.length - mine.length;
+    body.innerHTML = `<div class="listhead"><h2>🔍 「${esc(q)}」</h2><span>${esc(roleOf(st.role).name)}：${mine.length} 則${others ? `（其他對象另有 ${others} 則，切換對象即可查看）` : ''}</span></div>
+      ${mine.length ? `<div class="rows">${mine.slice(0, 40).map(x => `<div>${'<p class="ex" style="margin:0 4px 4px"><b>' + esc(stageShort(stageOf(x.stage))) + '</b></p>'}${rowHtml(x, q)}</div>`).join('')}</div>` : '<p class="empty">這個對象下找不到相符的內容，換個關鍵字或切換對象試試</p>'}`;
+  }
+
+  function renderMap(body) {
+    const r = roleOf(st.role);
+    body.innerHTML = `<div class="listhead"><h2>📑 ${r.icon} ${esc(r.name)}・口袋總覽</h2><span>8 個階段的所有要點一頁看完，點任一項可跳到詳細說明　<button class="mini" type="button" data-act="print">🖨 列印／存成 PDF</button></span></div>
+      <div class="map">${STAGES.map((s, si) => `<section class="mcard"><h3><span>${si + 1}</span>${esc(stageShort(s))}</h3><ol>${listFor(st.role, s.id).map(x => `<li><button type="button" data-jump="${x.id}"><i>${x.no}</i>${esc(x.title)}</button></li>`).join('')}</ol></section>`).join('')}</div>`;
   }
 
   function renderEditor(body) {
     const x = st.edit ? byId(st.edit) : null;
     const roleOpts = ROLES.map(r => `<option value="${r.id}" ${(x ? x.role : st.role) === r.id ? 'selected' : ''}>${r.icon} ${esc(r.name)}</option>`).join('');
     const stageOpts = STAGES.map(s => `<option value="${s.id}" ${(x ? x.stage : st.stage) === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
-    body.innerHTML = `<div class="sheet"><h2>${x ? '修改說法' : '新增實戰話術'}</h2><p class="sub">儲存後只存在這台裝置，並寫入異動紀錄，可到「紀錄」匯出。</p>
-      <form class="form" id="editForm" novalidate>
-      <div class="err" id="formErr" hidden></div>
-      <div class="row2">
-        <label>老師姓名<input id="fTeacher" value="${esc(get(KEY.teacher, ''))}" placeholder="例如：王老師"></label>
-        <label>標題<input id="fTag" value="${esc(x ? x.tag : '')}" placeholder="例如：想讀大學與探索科系"></label>
-      </div>
-      <div class="row2">
-        <label>訪談對象<select id="fRole" ${x && x.builtin ? 'disabled' : ''}>${roleOpts}</select></label>
-        <label>訪談階段<select id="fStage" ${x && x.builtin ? 'disabled' : ''}>${stageOpts}</select></label>
-      </div>
-      <label>說法內容<textarea id="fText" placeholder="請輸入約 1 分鐘的完整說法">${esc(x ? x.text : '')}</textarea></label>
+    body.innerHTML = `<div class="sheet"><h2>${x ? '修改要點' : '新增實戰話術'}</h2><p class="sub">儲存後只存在這台裝置，並寫入異動紀錄，可到「紀錄」匯出。</p>
+      <form class="form" id="editForm" novalidate><div class="err" id="formErr" hidden></div>
+      <div class="row2"><label>老師姓名<input id="fTeacher" value="${esc(get(KEY.teacher, ''))}" placeholder="例如：王老師"></label>
+      <label>標題（一句話點出主題）<input id="fTitle" value="${esc(x ? x.title : '')}"></label></div>
+      <div class="row2"><label>訪談對象<select id="fRole" ${x && x.builtin ? 'disabled' : ''}>${roleOpts}</select></label>
+      <label>訪談階段<select id="fStage" ${x && x.builtin ? 'disabled' : ''}>${stageOpts}</select></label></div>
+      <label>重點 <small>最想讓對方記住的那一句</small><textarea id="fCore">${esc(x ? x.core : '')}</textarea></label>
+      <label>舉例 <small>具體情境或數字，選填</small><textarea id="fEx">${esc(x ? x.example : '')}</textarea></label>
+      <label>下一步 <small>請對方做的一件小事，選填</small><textarea id="fCta">${esc(x ? x.cta : '')}</textarea></label>
       <div class="foot">
         ${x && x.edited ? '<button type="button" class="btn danger" data-act="revert">還原成原版</button>' : ''}
         ${x && x.custom ? '<button type="button" class="btn danger" data-act="del">刪除</button>' : ''}
-        <button type="button" class="btn" data-act="cancel">取消</button>
-        <button type="submit" class="btn ok">儲存</button>
-      </div></form></div>`;
+        <button type="button" class="btn" data-act="cancel">取消</button><button type="submit" class="btn ok">儲存</button></div></form></div>`;
   }
 
+  const logText = x => [x.core, x.example, x.cta].filter(Boolean).join('｜');
   function filteredLogs() {
     const t = ($('logTeacher') || {}).value || '', a = ($('logAction') || {}).value || '', q = (($('logQ') || {}).value || '').toLowerCase();
     return logs.filter(l => (!t || l.teacher === t) && (!a || l.action === a) && (!q || (l.tag + l.text).toLowerCase().includes(q)));
@@ -978,10 +969,9 @@ window.SWSH_DATA={
     const teachers = [...new Set(logs.map(l => l.teacher).filter(Boolean))];
     body.innerHTML = `<div class="sheet"><h2>異動紀錄</h2><p class="sub">共 ${logs.length} 筆，可匯出 CSV / JSON。</p>
       <div class="acts"><button class="btn" type="button" data-act="cancel">← 返回</button><button class="btn" type="button" data-act="csv">匯出 CSV</button><button class="btn" type="button" data-act="json">匯出 JSON</button></div>
-      <div class="logbar">
-        <select id="logTeacher"><option value="">全部老師</option>${teachers.map(t => `<option>${esc(t)}</option>`).join('')}</select>
-        <select id="logAction"><option value="">全部操作</option><option>新增</option><option>修改</option><option>還原</option><option>刪除</option></select>
-        <input id="logQ" type="search" placeholder="搜尋標題或內容"></div><div id="logList"></div></div>`;
+      <div class="logbar"><select id="logTeacher"><option value="">全部老師</option>${teachers.map(t => `<option>${esc(t)}</option>`).join('')}</select>
+      <select id="logAction"><option value="">全部操作</option><option>新增</option><option>修改</option><option>還原</option><option>刪除</option></select>
+      <input id="logQ" type="search" placeholder="搜尋標題或內容"></div><div id="logList"></div></div>`;
     ['logTeacher', 'logAction', 'logQ'].forEach(id => $(id).addEventListener('input', drawLogList));
     drawLogList();
   }
@@ -990,32 +980,29 @@ window.SWSH_DATA={
     $('logList').innerHTML = l.length ? l.map(x => `<div class="log"><div class="log-top"><span class="pill t">${esc(x.teacher || '未署名')}</span><span class="pill a">${esc(x.action)}</span><span class="pill">${esc(x.roleName)}・${esc(x.stageName)}</span><span>${esc(x.time)}</span></div><b>${esc(x.tag)}</b><div>${esc(x.text.length > 120 ? x.text.slice(0, 120) + '…' : x.text)}</div></div>`).join('') : '<p class="empty">目前沒有紀錄</p>';
   }
 
-  // ---------- 逐句提詞 ----------
-  function openTele() {
-    const x = byId(st.sel); if (!x) return;
-    st.tele = { id: x.id, i: 0 }; drawTele(); $('tele').hidden = false; document.body.style.overflow = 'hidden';
-  }
+  // ---------- 完整講稿（提詞） ----------
+  function openTele(id) { st.tele = { id, i: 0 }; drawTele(); $('tele').hidden = false; document.body.style.overflow = 'hidden'; }
   function closeTele() { st.tele = null; $('tele').hidden = true; document.body.style.overflow = ''; }
   function drawTele() {
-    const x = byId(st.tele.id), p = x.parts[st.tele.i], n = x.parts.length;
-    $('tele').innerHTML = `<div class="tele-top"><span>${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(x.tag)}</span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" type="button" data-act="teleclose">✕ 離開（Esc）</button></div>
+    const x = byId(st.tele.id), parts = fullScript(x), p = parts[st.tele.i], n = parts.length;
+    $('tele').innerHTML = `<div class="tele-top"><span>${esc(roleOf(x.role).icon)} ${esc(roleOf(x.role).name)}・${esc(x.title)}</span><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" type="button" data-act="teleclose">✕ 離開（Esc）</button></div>
       <div class="tele-body"><div class="tele-lab">${esc(p[0])}　${st.tele.i + 1} / ${n}</div><div class="tele-txt">${esc(p[1])}</div></div>
-      <div class="tele-dots">${x.parts.map((_, k) => `<i class="${k <= st.tele.i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="tele-dots">${parts.map((_, k) => `<i class="${k <= st.tele.i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="tele-nav"><button class="btn" type="button" data-act="teleprev" ${st.tele.i === 0 ? 'disabled' : ''}>← 上一句</button><button class="btn go" type="button" data-act="telenext">${st.tele.i === n - 1 ? '完成 ✓' : '下一句 →'}</button></div>`;
   }
   function teleStep(d) {
-    const n = byId(st.tele.id).parts.length, i = st.tele.i + d;
+    const n = fullScript(byId(st.tele.id)).length, i = st.tele.i + d;
     if (i >= n) return closeTele();
     if (i >= 0) { st.tele.i = i; drawTele(); }
   }
 
   // ---------- 動作 ----------
   function addLog(action, x) {
-    logs.unshift({ time: new Date().toLocaleString('zh-TW', { hour12: false }), action, teacher: x.teacher, role: x.role, roleName: roleOf(x.role).name, stage: x.stage, stageName: stageOf(x.stage).name, tag: x.tag, text: x.text });
+    logs.unshift({ time: new Date().toLocaleString('zh-TW', { hour12: false }), action, teacher: x.teacher, role: x.role, roleName: roleOf(x.role).name, stage: x.stage, stageName: stageOf(x.stage).name, tag: x.title, text: logText(x) });
     set(KEY.logs, logs);
     if (!FORM.url) return;
     const fd = new URLSearchParams(), e = FORM.entry;
-    fd.set(e.teacher, x.teacher); fd.set(e.role, roleOf(x.role).name); fd.set(e.stage, stageOf(x.stage).name); fd.set(e.tag, x.tag); fd.set(e.text, x.text); fd.set(e.action, action);
+    fd.set(e.teacher, x.teacher); fd.set(e.role, roleOf(x.role).name); fd.set(e.stage, stageOf(x.stage).name); fd.set(e.tag, x.title); fd.set(e.text, logText(x)); fd.set(e.action, action);
     fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: fd }).catch(() => {});
   }
   function download(name, mime, content) {
@@ -1025,56 +1012,54 @@ window.SWSH_DATA={
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   function copyText(txt) {
-    const done = () => toast('已複製，可直接貼到訊息或講稿');
-    const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('複製失敗，請手動選取文字'); } ta.remove(); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+    const done = () => toast('已複製');
+    const fb = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('複製失敗，請手動選取'); } ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fb); else fb();
   }
   const clearSearch = () => { st.q = ''; $('searchInput').value = ''; };
-  function go(view, extra) { Object.assign(st, { view }, extra || {}); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function go(view, extra, scrollTop = true) { Object.assign(st, { view }, extra || {}); render(); if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function jumpTo(id) {
+    const x = byId(id); clearSearch();
+    go('list', { role: x.role, stage: x.stage }, false);
+    const el = $('row-' + id); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash');
+  }
 
   function save(e) {
     e.preventDefault();
-    const teacher = $('fTeacher').value.trim(), tag = $('fTag').value.trim(), text = $('fText').value.trim(), err = $('formErr');
-    if (!teacher || !tag || text.length < 10) { err.hidden = false; err.textContent = !teacher ? '請填寫老師姓名' : !tag ? '請填寫標題' : '說法內容至少 10 個字'; return; }
+    const teacher = $('fTeacher').value.trim(), title = $('fTitle').value.trim(), core = $('fCore').value.trim(), example = $('fEx').value.trim(), cta = $('fCta').value.trim(), err = $('formErr');
+    if (!teacher || !title || core.length < 6) { err.hidden = false; err.textContent = !teacher ? '請填寫老師姓名' : !title ? '請填寫標題' : '「重點」至少 6 個字'; return; }
     set(KEY.teacher, teacher);
     const base = st.edit ? byId(st.edit) : null;
     const role = base ? base.role : $('fRole').value, stage = base ? base.stage : $('fStage').value, updatedAt = new Date().toLocaleDateString('zh-TW');
-    let id;
-    if (base) { id = base.id; custom[id] = { id, role, stage, tag, text, teacher, updatedAt, added: !!base.custom }; addLog('修改', custom[id]); }
-    else { id = 'c' + Date.now(); custom[id] = { id, role, stage, tag, text, teacher, updatedAt, added: true }; addLog('新增', custom[id]); }
-    set(KEY.custom, custom);
-    toast(base ? '已儲存修改' : '已新增話術');
-    go('read', { edit: null, sel: id, role, stage });
+    const id = base ? base.id : 'c' + Date.now();
+    custom[id] = { id, role, stage, title, core, example, cta, teacher, updatedAt, added: base ? !!base.custom : true };
+    addLog(base ? '修改' : '新增', custom[id]);
+    set(KEY.custom, custom); toast(base ? '已儲存修改' : '已新增話術');
+    st.edit = null; go('list', { role, stage }, false); setTimeout(() => jumpTo(id), 50);
   }
 
   // ---------- 事件 ----------
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.role) { clearSearch(); return go('read', { role: t.dataset.role, sel: null }); }
-    if (t.dataset.stage) { clearSearch(); return go('read', { stage: t.dataset.stage, sel: null }); }
-    if (t.dataset.open) {
-      const x = byId(t.dataset.open);
-      if (t.dataset.jump) { clearSearch(); return go('read', { sel: x.id, role: x.role, stage: x.stage }); }
-      st.sel = x.id; return render();
-    }
-    const x = st.sel ? byId(st.sel) : null;
+    if (t.dataset.role) { clearSearch(); return go('list', { role: t.dataset.role, view: st.view === 'map' ? 'map' : 'list' }, false); }
+    if (t.dataset.stage) { clearSearch(); return go('list', { stage: t.dataset.stage }, true); }
+    if (t.dataset.jump) return jumpTo(t.dataset.jump);
+    const id = t.dataset.id;
     switch (t.dataset.act) {
-      case 'tele': return openTele();
+      case 'copy': return copyText(copyLine(byId(id)));
+      case 'tele': return openTele(id);
+      case 'edit': return go('editor', { edit: id });
+      case 'print': return window.print();
+      case 'cancel': return go('list', { edit: null });
       case 'teleclose': return closeTele();
       case 'teleprev': return teleStep(-1);
       case 'telenext': return teleStep(1);
-      case 'copy': return copyText(x.text);
-      case 'edit': return go('editor', { edit: x.id });
-      case 'cancel': return go('read', { edit: null });
-      case 'prev': case 'next': {
-        const list = listFor(x.role, x.stage), n = list[list.findIndex(v => v.id === x.id) + (t.dataset.act === 'next' ? 1 : -1)];
-        return n && go('read', { sel: n.id });
-      }
       case 'revert': case 'del': {
         const cur = byId(st.edit), label = t.dataset.act === 'del' ? '刪除' : '還原';
         if (!confirm(`確定要${label}這則話術嗎？`)) return;
         addLog(label, cur); delete custom[cur.id]; set(KEY.custom, custom); toast(`已${label}`);
-        return go('read', { edit: null, sel: t.dataset.act === 'del' ? null : cur.id });
+        return go('list', { edit: null });
       }
       case 'csv': {
         const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
@@ -1085,20 +1070,16 @@ window.SWSH_DATA={
     }
   });
   document.addEventListener('submit', e => { if (e.target.id === 'editForm') save(e); });
-  $('searchInput').addEventListener('input', e => { st.q = e.target.value; if (!st.q.trim() && st.view !== 'read') st.view = 'read'; render(); });
+  $('searchInput').addEventListener('input', e => { st.q = e.target.value; if (!st.q.trim() && st.view !== 'list') st.view = 'list'; render(); });
   $('fontBtn').addEventListener('click', () => { fontIdx = (fontIdx + 1) % FONTS.length; set(KEY.font, FONTS[fontIdx][0]); renderChrome(); });
-  $('logBtn').addEventListener('click', () => { clearSearch(); go(st.view === 'logs' ? 'read' : 'logs'); });
+  $('mapBtn').addEventListener('click', () => { clearSearch(); go(st.view === 'map' ? 'list' : 'map'); });
+  $('logBtn').addEventListener('click', () => { clearSearch(); go(st.view === 'logs' ? 'list' : 'logs'); });
   $('addBtn').addEventListener('click', () => { clearSearch(); go('editor', { edit: null }); });
   document.addEventListener('keydown', e => {
-    if (st.tele) {
-      if (e.key === 'Escape') closeTele();
-      else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); teleStep(1); }
-      else if (e.key === 'ArrowLeft') teleStep(-1);
-      return;
-    }
-    if (st.view !== 'read' || st.q || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowLeft') document.querySelector('[data-act="prev"]:not([disabled])')?.click();
-    if (e.key === 'ArrowRight') document.querySelector('[data-act="next"]:not([disabled])')?.click();
+    if (!st.tele) return;
+    if (e.key === 'Escape') closeTele();
+    else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); teleStep(1); }
+    else if (e.key === 'ArrowLeft') teleStep(-1);
   });
 
   render();

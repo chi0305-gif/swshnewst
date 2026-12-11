@@ -13,36 +13,25 @@
 <header class="top">
   <div class="brand">
     <span class="seal" aria-hidden="true">維</span>
-    <div>
-      <h1>暖心招生訪談導航</h1>
-      <p>四維高中 · 聽見在意的事，說出安心的話</p>
-    </div>
+    <div><h1>暖心招生訪談導航</h1><p>四維高中 · 現場速查</p></div>
   </div>
   <div class="tools">
-    <input id="searchInput" type="search" placeholder="🔍 搜尋全部 480 組說法" aria-label="搜尋說法" autocomplete="off">
-    <button class="chip" id="fontBtn" type="button" title="切換字體大小">字體：<span id="fontLabel">標準</span></button>
+    <input id="searchInput" type="search" placeholder="🔍 問題關鍵字，例如：學費、住宿、證照" aria-label="搜尋說法" autocomplete="off">
+    <button class="chip" id="mapBtn" type="button">📑 口袋總覽</button>
+    <button class="chip" id="fontBtn" type="button" title="切換字體大小">字：<span id="fontLabel">標準</span></button>
     <button class="chip" id="logBtn" type="button">紀錄 <b id="logCount">0</b></button>
-    <button class="chip solid" id="addBtn" type="button">＋ 新增話術</button>
+    <button class="chip solid" id="addBtn" type="button">＋ 新增</button>
   </div>
 </header>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section class="who" aria-label="選擇訪談對象">
-  <p class="eyebrow">STEP 1　今天跟誰聊？</p>
+<nav class="dock" aria-label="選擇對象與階段">
   <div class="people" id="roleList"></div>
-  <p class="whoTip" id="tipBox"></p>
-</section>
-
-<section class="journey" aria-label="訪談階段">
-  <p class="eyebrow">STEP 2　聊到哪一站？</p>
   <ol class="route" id="stageTabs"></ol>
-  <p class="cue" id="cueBox"></p>
-</section>
+</nav>
 
-<main id="main">
-  <div id="panelBody"></div>
-</main>
+<main id="main"><div id="panelBody"></div></main>
 
 <footer class="foot-note">
   <strong>© 2026 四維高中招生中心 製作｜招生洽詢專線：03-8561455 分機 314、336</strong>
