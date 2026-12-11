@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四維高中 招生速查圖鑑</title>
+<style>
+:root{--bg:#0d1226;--bg2:#141b3a;--card:#1a2250;--line:#2d3a7a;--tx:#eef1ff;--mut:#9aa6d6;--gold:#ffd24a;--c:#4f8bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh;
+ background-image:radial-gradient(circle at 15% -10%,#2a3a8f55,transparent 45%),radial-gradient(circle at 90% 10%,#7b3fbf33,transparent 40%),linear-gradient(transparent 31px,#ffffff06 32px),linear-gradient(90deg,transparent 31px,#ffffff06 32px);background-size:auto,auto,32px 32px,32px 32px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+/* 頂欄 */
+.top{position:sticky;top:0;z-index:20;background:#0d1226ee;backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.top-in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.1rem;white-space:nowrap}
+.logo i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ff8a3d);color:#1a1a3a;font-size:1.2rem;box-shadow:0 0 14px #ffd24a66}
+.logo small{display:block;font-size:.7rem;color:var(--mut);font-weight:500;letter-spacing:.1em}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 40px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:1rem;outline:0}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd24a33}
+.search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.tel{padding:9px 14px;border-radius:12px;background:#19b7a6;color:#04201c;font-weight:800;text-decoration:none;white-space:nowrap}
+/* 數字條 */
+.stats{max-width:1240px;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:linear-gradient(160deg,var(--card),var(--bg2));border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.stat b{font-size:1.5rem;color:var(--gold);line-height:1;text-shadow:0 0 12px #ffd24a55}
+.stat span{font-size:.82rem;color:var(--mut);line-height:1.3}
+.stat em{font-style:normal;font-size:1.6rem}
+/* 分頁 */
+.tabs{max-width:1240px;margin:16px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:12px 12px 0 0;background:var(--bg2);border:2px solid var(--line);border-bottom:0;font-weight:800;color:var(--mut)}
+.tab.on{background:var(--card);color:var(--gold);box-shadow:0 -4px 14px #ffd24a22}
+.tab small{font-weight:500;opacity:.7;margin-left:4px;font-size:.75rem}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.pane{display:none;background:var(--card);border:2px solid var(--line);border-radius:0 16px 16px 16px;padding:18px}
+.pane.on{display:block}
+/* 角色名冊 */
+.roster{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.char{position:relative;text-align:center;padding:12px 6px 10px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);transition:.15s;color:var(--tx)}
+.char:hover{transform:translateY(-3px);border-color:var(--c)}
+.char .ic{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 6px;border-radius:50%;font-size:1.9rem;background:radial-gradient(circle at 30% 25%,#fff3,transparent 60%),var(--c);box-shadow:0 0 0 3px #0d1226,0 0 0 5px var(--c)}
+.char b{display:block;font-size:.95rem;line-height:1.25}
+.char small{color:var(--mut);font-size:.72rem}
+.char.on{border-color:var(--c);background:linear-gradient(180deg,#ffffff10,var(--bg2));box-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent)}
+.char .k{position:absolute;top:5px;left:8px;font-size:.68rem;color:var(--mut);font-weight:700}
+.char.lock{opacity:.4;pointer-events:none}
+.char.cmp::after{content:"VS";position:absolute;top:4px;right:6px;font-size:.65rem;background:var(--gold);color:#222;border-radius:6px;padding:0 5px;font-weight:900}
+.cmpbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cmpbar p{color:var(--mut);font-size:.85rem}
+.tog{padding:7px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:700;font-size:.9rem}
+.tog.on{background:var(--gold);color:#222;border-color:var(--gold)}
+/* 詳細面板 */
+.det{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.det-h{display:flex;gap:14px;align-items:center;padding:14px 16px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 55%,#0d1226),var(--bg2))}
+.det-h .ic{font-size:2.4rem;width:64px;height:64px;display:grid;place-items:center;background:#0d122688;border-radius:16px;border:2px solid var(--c)}
+.det-h h2{font-size:1.4rem;line-height:1.25}
+.det-h p{color:#dfe5ff;font-size:.9rem}
+.det-h .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 14px;border-radius:10px;background:var(--gold);color:#222;font-weight:800;font-size:.88rem}
+.btn.g{background:#ffffff18;color:var(--tx);border:1px solid #ffffff33}
+.badges{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px 0}
+.badges span{padding:3px 11px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff22;font-size:.8rem;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 16px}
+.box{background:#0d12264d;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h4{font-size:.9rem;color:var(--c);margin-bottom:8px;display:flex;align-items:center;gap:6px;filter:brightness(1.4)}
+.box.wide{grid-column:1/-1}
+.box ul{list-style:none}
+.box li{padding:3px 0 3px 18px;position:relative;font-size:.92rem}
+.box li::before{content:"◆";position:absolute;left:0;color:var(--c);font-size:.65rem;top:8px;filter:brightness(1.3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:3px 11px;border-radius:8px;background:#ffffff14;font-size:.86rem}
+mark{background:var(--gold);color:#222;border-radius:3px;padding:0 2px}
+/* 比較 */
+.cmp-t{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
+.cmp-t th,.cmp-t td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);font-size:.9rem;text-align:left}
+.cmp-t th{background:var(--bg2);width:90px;color:var(--gold)}
+.cmp-t thead th{text-align:center;font-size:1rem}
+.cmp-t li{margin-left:1em}
+/* 獎學金 */
+.sch{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.85rem;color:var(--mut);font-weight:700;margin-bottom:4px}
+.fld select{width:100%;padding:9px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.res{position:sticky;top:80px;align-self:start;text-align:center;border:2px solid var(--gold);border-radius:16px;padding:20px 14px;background:radial-gradient(circle at 50% 0,#ffd24a22,transparent 70%),var(--bg2)}
+.res .big{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;color:var(--gold);text-shadow:0 0 16px #ffd24a66}
+.res small{color:var(--mut);display:block;margin-top:6px}
+.note{font-size:.78rem;color:var(--mut);margin-top:10px;line-height:1.5}
+/* 社團 */
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.club{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.club .e{font-size:1.8rem}
+.club b{display:block}
+.club small{color:var(--mut)}
+.club .r{display:inline-block;margin-top:2px;padding:1px 9px;border-radius:99px;background:var(--gold);color:#222;font-weight:800;font-size:.78rem}
+/* 搜尋結果 */
+#hits{display:none;max-width:1240px;margin:14px auto 0;padding:0 16px}
+#hits.on{display:block}
+.hit{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.hit:hover{border-color:var(--gold)}
+.hit small{color:var(--mut);font-weight:700}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#222;font-weight:800;padding:10px 20px;border-radius:12px;transition:.25s;z-index:50}
+#toast.on{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:10px 16px 30px}
+@media(max-width:900px){.top{position:static}.roster{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid,.sch{grid-template-columns:1fr}.res{position:static}.det-h{flex-wrap:wrap}.det-h .acts{margin-left:0}.logo small{display:none}}
+@media print{.top,.tabs,.roster,.cmpbar,.acts,#toast{display:none!important}body{background:#fff;color:#000}.pane,.det,.box{background:#fff;color:#000;border-color:#999}.pane{display:block!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="logo"><i>維</i><div>四維高中 招生速查圖鑑<small>SWSH ADMISSIONS GUIDE · 114學年</small></div></div>
+  <div class="search"><input id="q" type="search" placeholder="輸入關鍵字，例如：證照、住宿、日語、棒球、5A…（按 / 快速搜尋）" autocomplete="off"></div>
+  <a class="tel" href="tel:038561455">📞 03-8561455 #314、336</a>
+</div></div>
+
+<div class="stats">
+  <div class="stat"><em>🎯</em><div><b>6 大學程</b><br><span>電子・資訊・資料・電商・日語・餐飲</span></div></div>
+  <div class="stat"><em>💰</em><div><b>最高 20 萬</b><br><span>會考 5A++ 入學獎學金</span></div></div>
+  <div class="stat"><em>🎁</em><div><b>13,000 元</b><br><span>完全免試早鳥方案</span></div></div>
+  <div class="stat"><em>🏅</em><div><b>N1・N2</b><br><span>日語學程畢業平均取得兩張語言證照</span></div></div>
+</div>
+
+<div id="hits"></div>
+
+<div class="tabs" id="tabs">
+  <button class="tab on" data-tab="prog" type="button">🎓 學程速查<small>點一下就看全部</small></button>
+  <button class="tab" data-tab="sch" type="button">💰 獎學金試算</button>
+  <button class="tab" data-tab="club" type="button">🏆 社團戰績</button>
+</div>
+
+<main>
+<section class="pane on" id="p-prog">
+  <div class="cmpbar"><p id="cmpTip">點選學程卡片，下方立即顯示完整資料（鍵盤 1～6 也可切換）</p>
+    <div><button class="tog" id="cmpTog" type="button">⚔️ 兩科比較</button> <button class="tog" id="printBtn" type="button">🖨 列印</button></div></div>
+  <div class="roster" id="roster"></div>
+  <div id="detail"></div>
+</section>
+
+<section class="pane" id="p-sch">
+  <div class="sch">
+    <div id="schForm"></div>
+    <div class="res"><div style="font-size:2.4rem">💰</div><div class="big" id="amt">0 元</div><small id="amtSub"></small><div class="note">依 114 學年簡介與歷年資料整理，會考／運動／技藝科展為「擇優請領」（取最高一項）。實際金額以學校當年度簡章公告為準。</div></div>
+  </div>
+</section>
+
+<section class="pane" id="p-club"><div class="clubs" id="clubs"></div></section>
+</main>
+<footer>資料來源：四維高中 114 學年簡介。普通科、電機科內容整理中。請以學校當年度簡章為準。</footer>
+<div id="toast"></div>
+
+<script>
+const PROGS=[
+ {id:'elec',name:'電子技術學程',short:'電子技術',icon:'🔌',c:'#ffa51f',role:'電光工程師',tag:'高科技人才、市場需求最熱門的學程',
+  courses:['通訊電子','視聽電子','數位電子','工業電子','電器修護'],
+  equip:['視聽電子乙丙級、工業電子丙級、儀表電子乙級等四職類國家級檢定場'],
+  up:['國私立大學科大電子工程、光電工程、資訊工程、電腦通訊等學系'],
+  skill:['畢業之前擁有視聽電子、工業電子、電腦硬體裝修等國家技術士檢定證照','花蓮區唯一輔導並考取視聽電子乙級技術士檢定','全國首位女學生羅以涵奪得全國技能競賽北區應用電子冠軍'],
+  mission:'技能任務：畢業前考取多張國家技術士證照'},
+ {id:'it',name:'資訊技術學程',short:'資訊技術',icon:'🤖',c:'#4f8bff',role:'程式冒險者',tag:'世代學子的最佳選擇',
+  courses:['基礎電子','創意專題','資訊介面實驗','程式設計','網頁製作','多媒體製作','機電整合','自動控制','機器人'],
+  equip:['電腦硬體裝修及網路架設國家級檢定場','自動化機電整合及機器人創客學習教室','電腦軟硬體及資訊網路等最新實習設備'],
+  up:['年年考上國立台灣科技大學、台北科技大學、高雄科技大學等頂尖科大'],
+  skill:['通過電腦硬體裝修、網路架設、視聽電子乙丙級專業證照','全國技藝競賽資訊與網路技術職類、電腦維修職種、全國高職學生實務專題製作競賽、全國科展獲得優勝佳績','全國高中職創意發明構思競賽榮獲優等及佳作'],
+  mission:'技能任務：用機器人與程式完成一件創客作品'},
+ {id:'data',name:'資料處理學程',short:'資料處理',icon:'🎬',c:'#9b6bff',role:'數位魔法師',tag:'升學、技能、就業兼顧',
+  courses:['動畫製作','軟體乙級','電腦繪圖','數位商業攝影','微電影實務','程式設計','資料庫','專題製作','會計資訊','經濟學','商業簡報'],
+  equip:['十間高速光纖多媒體網際網路專業教室','國際多媒體影片剪輯認證場','花蓮地方高中職首建虛擬數位攝影棚','國家級合格技能檢定場：電腦軟體應用乙丙級、會計資訊丙級、即測即評檢定場'],
+  up:['年年考上國立台灣科技大學、台北科技大學、高雄科技大學、台北商業大學等一流科技大學'],
+  skill:['全國商業技藝競賽文書處理第一名','全國商業技藝競賽網頁設計、商業簡報、會計資訊金手獎及優勝','全國資訊月電腦競賽年年榮獲全國優勝','乙級證照通過率居冠，傲視東部'],
+  mission:'技能任務：在虛擬攝影棚完成一支微電影'},
+ {id:'ec',name:'電子商務學程',short:'電子商務',icon:'🛒',c:'#ff6b9a',role:'商機獵人',tag:'網路E世代的熱門科系',
+  courses:['電子商務實務','網路商店經營','網路行銷','商業經營實務','商業溝通','多媒體影音','影片剪輯','遊程設計','個性化商品製作'],
+  equip:['電子商務網路商店教室','個性化商品設計專業教室','十間多媒體專業電腦教室','遊程設計認證場'],
+  up:['升學成效請洽學校（簡介該頁以日語學程合併呈現）'],
+  skill:['觀光工廠FACEBOOK創意行銷全國第三名','全國高中職專題製作競賽、多媒體動畫競賽優勝','全國高中職電子商務競賽部落格第一、三名及網頁設計組佳作'],
+  mission:'技能任務：開一間個性化商品實習商店'},
+ {id:'jp',name:'應用日語學程',short:'應用日語',icon:'🎌',c:'#ef476f',role:'跨國使者',tag:'花蓮縣唯一，升學就業加值的熱門學程',
+  courses:['日本文化','日本旅遊','觀光日語','日語導覽','配音實務'],
+  equip:['擁有多媒體、群組互動、語言學習軟體之語言教室'],
+  up:['歷年考取國立台北科技大學、高雄科技大學、台中技術學院、高雄餐旅大學、文藻外語大學等國私立大專院校'],
+  skill:['通過日語能力檢定最高級 N1 及 N2，每位學生畢業前平均能取得二張語言證照','榮獲全國競賽專題製作優勝及日語配音個人獎','辦理日本飲食、祭典舞蹈、浴衣等文化采風活動','每年與日本名城大學附屬高中校際交流，並可申請日本交流協會留學'],
+  mission:'語言任務：畢業前平均取得兩張語言證照'},
+ {id:'food',name:'觀光餐飲學程',short:'觀光餐飲',icon:'🍰',c:'#1fbf9f',role:'美味煉金師',tag:'花蓮觀光立縣，升學就業雙贏的學程',
+  courses:['基本學科及通識課程','職業試探','生涯規劃','餐飲服務丙級','中餐烹飪乙丙級','中式麵食乙丙級','烘焙乙丙級','飲料調製丙級'],
+  equip:['飲料調製教室','中餐實習教室','烘焙實習教室','餐服實習教室','客房實習教室'],
+  up:['年年錄取國立高雄餐旅大學、國立高雄科技大學、國立臺北護理健康大學、國立東華大學、國立屏東科技大學等頂尖大學與科大'],
+  skill:['全國技藝競賽：餐旅服務組榮獲全國金手獎及優勝','全國技藝競賽：烘焙組榮獲全國金手獎及優勝','全國技藝競賽：中餐組榮獲全國優勝','花蓮在地食材，全國廚藝競賽銀牌'],
+  mission:'廚藝任務：取得中餐、烘焙、飲調等技術士證照'}
+];
+const CLUBS=[
+ ['⚾','棒球隊','高中棒球聯賽軟式組','全國第一名'],
+ ['🏊','游泳隊','全中運','7金4銀'],
+ ['🏀','女子籃球隊','HBL全國高中籃球聯賽','第一名'],
+ ['🏀','男子籃球隊','花蓮縣運高男組','第一名'],
+ ['🏃','田徑隊','花蓮縣運高男、高女','三金牌'],
+ ['🤼','卡巴迪','113年臺北市中正盃','全國第二名'],
+ ['⚽','足球隊','高中足球聯賽','全國前16強'],
+ ['🎺','管樂社','花蓮縣','優等'],
+ ['💃','原舞社','花蓮縣','特優第一名'],
+ ['🕺','舞感社','舞動青春展自信','國術社、英語話劇社也很活躍']
+];
+const SEL={
+ enter:{t:'🎒 入學方式',o:[['都不是／尚未確定',[0,0]],['完全免試早鳥方案',[13000,13000]],['完全免試入學獎學金',[10000,10000]],['免試早鳥入學獎學金',[6000,6000]],['第一志願免試入學獎學金',[3000,3000]]]},
+ exam:{t:'📝 會考成績（擇優請領）',o:[['沒有／不適用',[0,0]],['5B～5B++',[5000,5000]],['1A',[10000,10000]],['2A',[20000,20000]],['3A',[40000,40000]],['4A',[60000,60000]],['5A',[120000,120000]],['5A++',[200000,200000]]]},
+ sport:{t:'🏅 運動成績（擇優請領）',o:[['沒有／不適用',[0,0]],['縣賽績優',[1000,4000]],['全國賽績優',[4000,10000]]]},
+ skill:{t:'🏆 技藝競賽／科展（擇優請領）',o:[['沒有／不適用',[0,0]],['技藝第四～六名、佳作',[2000,5000]],['技藝第三名',[6000,6000]],['技藝第二名',[8000,8000]],['技藝第一名',[10000,10000]],['科展佳作',[5000,5000]],['科展優等',[8000,8000]],['科展特優',[10000,10000]]]},
+ dorm:{t:'🏠 住宿身份',o:[['不住宿／不符合',''],['花東設籍（鳳林以南、崇德以北）一般生','一般生：住宿費一年級免繳，二、三年級半價'],['花東設籍（鳳林以南、崇德以北）原住民學生','原住民學生：扣除政府補助後三年免繳']]}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const PM=Object.fromEntries(PROGS.map(p=>[p.id,p]));
+let cur='elec',cmpMode=false,cmpSel=[];
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* 名冊 */
+function renderRoster(){
+  $('roster').innerHTML=PROGS.map((p,i)=>`<button class="char ${!cmpMode&&cur===p.id?'on':''} ${cmpSel.includes(p.id)?'on cmp':''}" style="--c:${p.c}" data-p="${p.id}" type="button"><span class="k">${i+1}</span><span class="ic">${p.icon}</span><b>${esc(p.short)}</b><small>${esc(p.role)}</small></button>`).join('');
+}
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function renderDetail(){
+  if(cmpMode){
+    if(cmpSel.length<2){$('detail').innerHTML='<div class="empty">⚔️ 比較模式：請再選 '+(2-cmpSel.length)+' 個學程</div>';return}
+    const [a,b]=cmpSel.map(x=>PM[x]);
+    const row=(t,f)=>`<tr><th>${t}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
+    $('detail').innerHTML=`<table class="cmp-t"><thead><tr><th></th><th style="color:${a.c}">${a.icon} ${esc(a.name)}</th><th style="color:${b.c}">${b.icon} ${esc(b.name)}</th></tr></thead><tbody>
+    ${row('一句話',p=>esc(p.tag))}${row('課程',p=>esc(p.courses.join('、')))}${row('專業設備',p=>li(p.equip))}${row('升學',p=>li(p.up))}${row('技能戰績',p=>li(p.skill))}</tbody></table>`;return}
+  const p=PM[cur];
+  $('detail').innerHTML=`<div class="det" style="--c:${p.c}">
+   <div class="det-h"><span class="ic">${p.icon}</span><div><h2>${esc(p.name)}</h2><p>${esc(p.tag)}</p></div>
+    <div class="acts"><button class="btn" data-copy="${p.id}" type="button">📋 複製重點</button></div></div>
+   <div class="badges"><span>📖 課程 ${p.courses.length}</span><span>🏫 設備 ${p.equip.length}</span><span>🏅 戰績 ${p.skill.length}</span><span>🎯 ${esc(p.mission.replace(/^.*?任務：/,''))}</span></div>
+   <div class="grid">
+    <div class="box wide"><h4>📖 特色課程</h4><div class="chips">${p.courses.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+    <div class="box"><h4>🏫 專業設備</h4>${li(p.equip)}</div>
+    <div class="box"><h4>🎓 升學</h4>${li(p.up)}</div>
+    <div class="box wide"><h4>🏅 技能與競賽成績</h4>${li(p.skill)}</div>
+   </div></div>`;
+}
+function copyText(p){
+  return `【${p.name}】${p.tag}\n▍課程：${p.courses.join('、')}\n▍設備：${p.equip.join('；')}\n▍升學：${p.up.join('；')}\n▍成績：${p.skill.join('；')}\n洽詢：四維高中 03-8561455 分機 314、336`;
+}
+function pick(id){
+  if(cmpMode){const i=cmpSel.indexOf(id);if(i>=0)cmpSel.splice(i,1);else{if(cmpSel.length>=2)cmpSel.shift();cmpSel.push(id)}}
+  else cur=id;
+  renderRoster();renderDetail();
+}
+$('roster').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pick(b.dataset.p)});
+$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=copyText(PM[b.dataset.copy]);
+  (navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已複製，可貼到 LINE'),()=>{prompt('請複製以下文字',t)})});
+$('cmpTog').onclick=()=>{cmpMode=!cmpMode;cmpSel=cmpMode?[cur]:[];$('cmpTog').classList.toggle('on',cmpMode);$('cmpTip').textContent=cmpMode?'比較模式：點選兩個學程並排比較':'點選學程卡片，下方立即顯示完整資料（鍵盤 1～6 也可切換）';renderRoster();renderDetail()};
+$('printBtn').onclick=()=>window.print();
+
+/* 分頁 */
+function tab(n){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n))}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){$('q').value='';search();tab(t.dataset.tab)}});
+
+/* 獎學金 */
+$('schForm').innerHTML=Object.entries(SEL).map(([k,v])=>`<div class="fld"><label>${v.t}</label><select id="s_${k}">${v.o.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('')}</select></div>`).join('')
+ +'<div class="fld chk"><input type="checkbox" id="s_sib"><label for="s_sib" style="margin:0">兄弟姊妹同校就讀（+5,000）</label></div>';
+function calc(){
+  const g=k=>SEL[k].o[+$('s_'+k).value];
+  const base=g('enter')[1],picks=[g('exam')[1],g('sport')[1],g('skill')[1]];
+  const sib=$('s_sib').checked?5000:0;
+  const lo=base[0]+Math.max(...picks.map(x=>x[0]))+sib,hi=base[1]+Math.max(...picks.map(x=>x[1]))+sib;
+  $('amt').textContent=hi===0?'0 元':(lo===hi?fmt(hi):fmt(lo)+' ～ '+fmt(hi))+' 元';
+  const d=g('dorm')[1];
+  $('amtSub').innerHTML=(hi?'入學獎學金估算':'請選擇條件')+(d?'<br>🏠 '+esc(d):'');
+}
+$('schForm').addEventListener('input',calc);calc();
+
+/* 社團 */
+$('clubs').innerHTML=CLUBS.map(c=>`<div class="club"><span class="e">${c[0]}</span><div><b>${esc(c[1])}</b><small>${esc(c[2])}</small><br><span class="r">${esc(c[3])}</span></div></div>`).join('');
+
+/* 搜尋 */
+function hl(s,k){const i=s.toLowerCase().indexOf(k);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+k.length))+'</mark>'+esc(s.slice(i+k.length))}
+function search(){
+  const k=$('q').value.trim().toLowerCase(),box=$('hits');
+  if(!k){box.classList.remove('on');box.innerHTML='';return}
+  const out=[];
+  PROGS.forEach(p=>{[['課程',p.courses],['設備',p.equip],['升學',p.up],['戰績',p.skill],['特色',[p.tag,p.name,p.role]]].forEach(([lab,arr])=>arr.forEach(t=>{if(t.toLowerCase().includes(k))out.push({c:p.c,pid:p.id,h:`<small>${p.icon} ${esc(p.short)} · ${lab}</small><br>${hl(t,k)}`})}))});
+  CLUBS.forEach(c=>{const s=c.slice(1).join(' ');if((c[1]+s).toLowerCase().includes(k))out.push({c:'#ffd24a',club:1,h:`<small>${c[0]} 社團戰績</small><br>${hl(c[1]+'：'+c[2]+' '+c[3],k)}`})});
+  const sc=['獎學金','免試','早鳥','會考','住宿','兄弟'].some(w=>w.includes(k)||k.includes(w))||Object.values(SEL).some(v=>v.o.some(o=>o[0].toLowerCase().includes(k)));
+  if(sc)out.push({c:'#19b7a6',sch:1,h:'<small>💰 獎學金</small><br>前往獎學金試算 →'});
+  box.classList.add('on');
+  box.innerHTML=out.length?`<p style="color:var(--mut);margin-bottom:8px">找到 ${out.length} 筆結果（點一筆跳到該學程）</p>`+out.map((o,i)=>`<div class="hit" style="--c:${o.c}" data-i="${i}">${o.h}</div>`).join(''):'<div class="empty">找不到「'+esc(k)+'」，換個關鍵字試試</div>';
+  box._o=out;
+}
+$('q').addEventListener('input',search);
+$('hits').addEventListener('click',e=>{const h=e.target.closest('.hit');if(!h)return;const o=$('hits')._o[+h.dataset.i];
+  if(o.pid){cmpMode=false;$('cmpTog').classList.remove('on');cur=o.pid;tab('prog');renderRoster();renderDetail()}else if(o.club)tab('club');else tab('sch');
+  $('q').value='';search();window.scrollTo({top:$('tabs').offsetTop-70,behavior:'smooth'})});
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  if(e.key==='/'&&!typing){e.preventDefault();$('q').focus()}
+  else if(!typing&&/^[1-6]$/.test(e.key)){tab('prog');pick(PROGS[+e.key-1].id)}
+  else if(e.key==='Escape'){$('q').value='';search();$('q').blur()}
+});
+renderRoster();renderDetail();
+</script>
+</body>
+</html>
