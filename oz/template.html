@@ -81,6 +81,53 @@ mark{background:#ffe38a;border-radius:3px;padding:0 2px;color:#222}
 .cmp-t{width:100%;border-collapse:separate;border-spacing:0;background:linear-gradient(#fbf3de,#f3e6c4);color:var(--ink);border-radius:10px;overflow:hidden;border:2px solid var(--gold)}
 .cmp-t th,.cmp-t td{padding:10px 12px;vertical-align:top;border-bottom:1px solid #c9a24d55;font-size:.9rem;text-align:left}
 .cmp-t th{background:#f1dfa8;width:84px;font-family:var(--serif)}.cmp-t thead th{text-align:center;font-size:1rem}.cmp-t li{margin-left:1em}
+
+/* ===== 精緻資料版面 ===== */
+.pgx{display:grid;grid-template-columns:290px 1fr;position:relative}
+.side{background:linear-gradient(170deg,#0f5242,#08352b);color:#eaf8f1;padding:26px 22px;display:flex;flex-direction:column;gap:18px;border-right:2px solid var(--gold)}
+.side .crest{display:grid;place-items:center;width:84px;height:84px;margin:0 auto;border-radius:50%;font-size:2.5rem;background:radial-gradient(circle at 30% 25%,#ffffff55,transparent 55%),var(--c);border:3px solid var(--gold);box-shadow:0 0 0 5px #08352b,0 0 0 6px #e8b64c88,0 0 26px #e8b64c44}
+.side .no{text-align:center;font-size:.7rem;letter-spacing:.35em;color:var(--gold)}
+.side h2{text-align:center;font-size:1.45rem;line-height:1.3;color:var(--gold2);margin-top:-8px}
+.side .tag{text-align:center;font-size:.85rem;color:#bfe6d8;margin-top:-10px}
+.hm{border-top:1px solid #e8b64c55;padding-top:12px}
+.hm b{display:block;font-family:var(--serif);font-size:2rem;line-height:1.1;color:var(--gold2);text-shadow:0 0 14px #e8b64c55}
+.hm span{font-size:.82rem;color:#cfeee2;line-height:1.4;display:block;margin-top:2px}
+.side .btn{margin-top:auto;background:linear-gradient(#f6dc8e,#e8b64c);color:#3a2a08}
+.body{padding:24px 28px 26px;position:relative}
+.body::before{content:"";position:absolute;inset:8px;border:1px solid #c9a24d55;border-radius:4px;pointer-events:none}
+.quote{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #c9a24d77}
+.quote .av{flex:none;width:44px;height:44px;font-size:1.3rem;box-shadow:none;border-color:#c9a24d}
+.quote p{font-family:var(--serif);font-size:.96rem;color:#3b3220;line-height:1.75}
+.quote p::before{content:"“";font-size:2rem;line-height:0;vertical-align:-.45em;color:#c9a24d;margin-right:2px}
+.quote small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.72rem;letter-spacing:.12em;color:#8a7442;margin-bottom:2px}
+.blk{margin-bottom:20px}.blk:last-child{margin-bottom:0}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bh svg{width:22px;height:22px;stroke:#0f6a55;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bh h4{font-size:1.02rem;color:#0b3d33;letter-spacing:.08em}
+.bh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9a24d,transparent)}
+.cs{display:flex;flex-wrap:wrap;gap:8px}
+.cs span{display:flex;align-items:center;gap:7px;padding:4px 14px 4px 5px;border-radius:99px;background:#fff;border:1px solid #d9c48a;font-size:.88rem;font-weight:600;color:#1d3a30}
+.cs span i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:.65rem;font-family:var(--serif)}
+.cert span{background:linear-gradient(#fffaf0,#f7e8be);border-color:#c9a24d}
+.cert span i{background:linear-gradient(#f6dc8e,#c99a35);color:#3a2a08;font-size:.7rem}
+.fac{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fac div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#fffaf0;border:1px solid #e3d3a2;border-radius:8px;font-size:.9rem;line-height:1.5}
+.fac div svg{width:20px;height:20px;flex:none;stroke:var(--c);fill:none;stroke-width:1.7;margin-top:2px;filter:brightness(.85)}
+.sch-t{display:flex;flex-wrap:wrap;gap:8px}
+.sch-t span{padding:5px 14px;border-radius:6px;background:#0f5242;color:var(--gold2);font-family:var(--serif);font-weight:700;font-size:.9rem;border:1px solid #c99a35}
+.upn{font-size:.9rem;color:#4a3f26;margin-bottom:8px}
+.honor{list-style:none}
+.honor li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dotted #c9a24d88;font-size:.92rem;line-height:1.55}
+.honor li:last-child{border:0}
+.honor li::before{content:none}
+.honor li svg{width:20px;height:20px;flex:none;stroke:#b98b2e;fill:#f6dc8e55;stroke-width:1.6;margin-top:2px}
+.honor strong{color:#0f6a55;font-weight:800;background:linear-gradient(transparent 62%,#f6dc8e88 62%)}
+.ladder{margin:8px 0 14px}
+.ladder .row{display:grid;grid-template-columns:70px 1fr 92px;gap:10px;align-items:center;margin:5px 0;font-size:.85rem}
+.ladder .bar{height:10px;border-radius:99px;background:#e9dcb6;overflow:hidden}
+.ladder .bar i{display:block;height:100%;background:linear-gradient(90deg,#17806a,#e8b64c)}
+.ladder .row b{font-family:var(--serif);text-align:right;color:#0b3d33}
+@media(max-width:900px){.pgx{grid-template-columns:1fr}.side{border-right:0;border-bottom:2px solid var(--gold)}.fac{grid-template-columns:1fr}.body{padding:20px 18px}.hm{display:inline-block;width:48%;vertical-align:top}}
 /* 寶庫等 */
 .promo{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:10px}
 .fld{margin-bottom:12px}.fld label{display:block;font-size:.85rem;font-weight:700;margin-bottom:3px;color:#0b3d33}
@@ -144,7 +191,7 @@ footer{text-align:center;color:#7fb8a6;font-size:.78rem;padding:6px 16px 30px}
   <div class="tools"><p id="tip">沿著黃磚路，點任何一站，書頁立刻翻開（鍵盤 1～6 也可以）</p><div><button class="tog" id="cmpTog" type="button">⚔ 兩站對照</button> <button class="tog" id="printBtn" type="button">🖨 列印</button></div></div>
   <div id="detail"></div>
 </section>
-<section class="pane" id="p-sch"><div class="promo"><div class="page pad" id="schForm"></div>
+<section class="pane" id="p-sch"><div class="promo"><div class="page pad"><div class="bh"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg><h4>會考成績獎學金級距</h4></div><div class="ladder" id="ladder"></div><div id="schForm"></div></div>
   <div class="res"><div style="font-size:2.2rem">💎</div><div class="big" id="amt">0 元</div><small id="amtSub"></small><div class="note">依 114 學年簡介與歷年資料整理；會考／運動／技藝科展為「擇優請領」。實際金額以學校當年度簡章為準。</div></div></div></section>
 <section class="pane" id="p-club"><div class="lion serif">🦁 獅子一直以為自己沒有勇氣，直到站上球場、舞台和泳池。四維的社團成績，就是勇氣長出來的樣子。</div><div class="clubs" id="clubs"></div></section>
 <section class="pane" id="p-end"><div class="closing"><h2>🏙 翡翠城到了</h2>
@@ -180,21 +227,42 @@ function renderRoad(){
   $('road').innerHTML=svg+PROGS.map((p,i)=>{const b=BOSS[p.id],on=!cmpMode&&cur===p.id,cm=cmpSel.includes(p.id);
    return `<button class="node ${on||cm?'on':''} ${cm?'cmp':''}" style="--c:${p.c};left:${XS[i][0]/10}%;top:${XS[i][1]}px" data-p="${p.id}" type="button"><span class="k">${i+1}</span><span class="m">${p.icon}</span><b>${esc(p.short)}</b><small>${esc(b.n)}</small></button>`}).join('');
 }
+const ICO={
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1z"/>',
+ build:'<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M9 11h.01M15 11h.01"/>',
+ cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5"/>',
+ medal:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13L7 21l5-3 5 3-1.5-8"/>',
+ cert:'<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 9h8M8 12h5M15 17l1 4 2-1.5 2 1.5-1-4"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${ICO[n]}</svg>`;
+/* 精選重點（皆取自簡介原文） */
+const FACTS={
+ elec:{hero:[['4','職類國家級檢定場'],['乙級','視聽電子｜花蓮區唯一輔導考取'],['冠軍','女學生首度奪得全國技能競賽北區應用電子']],certs:['視聽電子 乙／丙級','工業電子 丙級','儀表電子 乙級','電腦硬體裝修'],schools:[],upn:'國私立大學、科大：電子工程、光電工程、資訊工程、電腦通訊等學系'},
+ it:{hero:[['9','門特色課程'],['科大','台科大・北科大・高科大 年年錄取'],['優勝','全國技藝、專題製作、科展競賽']],certs:['電腦硬體裝修','網路架設','視聽電子 乙／丙級'],schools:['國立台灣科技大學','國立台北科技大學','國立高雄科技大學']},
+ data:{hero:[['10','間高速光纖多媒體專業教室'],['首建','花蓮地方高中職虛擬數位攝影棚'],['居冠','乙級證照通過率傲視東部']],certs:['電腦軟體應用 乙／丙級','會計資訊 丙級','軟體 乙級','國際多媒體影片剪輯'],schools:['國立台灣科技大學','國立台北科技大學','國立高雄科技大學','台北商業大學']},
+ ec:{hero:[['9','門特色課程'],['全國第3','觀光工廠 Facebook 創意行銷'],['第1・3名','全國高中職電商競賽部落格組']],certs:['遊程設計認證'],schools:[],upn:'升學成效請洽學校（簡介該頁以日語學程合併呈現）'},
+ jp:{hero:[['N1・N2','日本語能力檢定最高級'],['2 張','畢業前平均取得語言證照'],['唯一','花蓮縣唯一的日語學程']],certs:['日語能力檢定 N1','日語能力檢定 N2'],schools:['國立台北科技大學','國立高雄科技大學','台中技術學院','國立高雄餐旅大學','文藻外語大學']},
+ food:{hero:[['5','間專業實習教室'],['金手獎','全國技藝競賽：餐旅服務、烘焙'],['高餐大','年年錄取國立高雄餐旅大學等']],certs:['餐飲服務 丙級','中餐烹飪 乙／丙級','中式麵食 乙／丙級','烘焙 乙／丙級','飲料調製 丙級'],schools:['國立高雄餐旅大學','國立高雄科技大學','國立臺北護理健康大學','國立東華大學','國立屏東科技大學']}
+};
+const KW=/(全國[^，、；。]{0,3}(?:第一名|第三名|優勝|冠軍|金手獎)|金手獎|第一名|冠軍|優勝|優等|佳作|乙級|丙級|N1|N2|唯一|首建|居冠|最高級|銀牌)/g;
+const hlKW=s=>esc(s).replace(KW,'<strong>$1</strong>');
 const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 function renderDetail(){
   if(cmpMode){
     if(cmpSel.length<2){$('detail').innerHTML='<div class="empty">再選 '+(2-cmpSel.length)+' 站，兩頁書並排給你看</div>';return}
     const [a,b]=cmpSel.map(x=>PM[x]);const row=(t,f)=>`<tr><th>${t}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
     $('detail').innerHTML=`<table class="cmp-t"><thead><tr><th></th><th>${a.icon} ${esc(a.name)}</th><th>${b.icon} ${esc(b.name)}</th></tr></thead><tbody>${row('特色',p=>esc(p.tag))}${row('課程',p=>esc(p.courses.join('、')))}${row('設備',p=>li(p.equip))}${row('升學',p=>li(p.up))}${row('戰績',p=>li(p.skill))}</tbody></table>`;return}
-  const p=PM[cur],b=BOSS[p.id];
-  $('detail').innerHTML=`<div class="page" style="--c:${p.c}">
-   <div class="pg-h"><span class="m">${p.icon}</span><div><h2>第 ${PROGS.indexOf(p)+1} 站・${esc(p.name)}</h2><p>${esc(p.tag)}</p></div><div class="acts"><button class="btn" data-copy="${p.id}" type="button">📋 複製重點</button></div></div>
-   <div class="comp"><div class="av">${b.e}</div><div class="bub"><small>${esc(b.n)}・${esc(b.sub)}</small>${esc(b.say)}</div></div>
-   <div class="mg">
-    <div class="sec w"><h4>特色課程</h4><div class="chips">${p.courses.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>
-    <div class="sec"><h4>專業設備</h4>${li(p.equip)}</div>
-    <div class="sec"><h4>升學出路</h4>${li(p.up)}</div>
-    <div class="sec w"><h4>技能與競賽成績</h4>${li(p.skill)}</div>
+  const p=PM[cur],b=BOSS[p.id],F=FACTS[p.id],n=PROGS.indexOf(p)+1;
+  $('detail').innerHTML=`<div class="page pgx" style="--c:${p.c}">
+   <aside class="side"><div class="no">STATION ${String(n).padStart(2,'0')}</div><div class="crest">${p.icon}</div><h2>${esc(p.name)}</h2><div class="tag">${esc(p.tag)}</div>
+    ${F.hero.map(h=>`<div class="hm"><b>${esc(h[0])}</b><span>${esc(h[1])}</span></div>`).join('')}
+    <button class="btn" data-copy="${p.id}" type="button">複製重點給家長</button></aside>
+   <div class="body">
+    <div class="quote"><div class="av">${b.e}</div><div><small>${esc(b.n)}・${esc(b.sub)}</small><p>${esc(b.say)}</p></div></div>
+    <div class="blk"><div class="bh">${ic('book')}<h4>特色課程</h4></div><div class="cs">${p.courses.map((x,i)=>`<span><i>${i+1}</i>${esc(x)}</span>`).join('')}</div></div>
+    <div class="blk"><div class="bh">${ic('cert')}<h4>可考證照</h4></div><div class="cs cert">${F.certs.map(x=>`<span><i>證</i>${esc(x)}</span>`).join('')}</div></div>
+    <div class="blk"><div class="bh">${ic('build')}<h4>專業設備與教室</h4></div><div class="fac">${p.equip.map(x=>`<div>${ic('build')}<span>${esc(x)}</span></div>`).join('')}</div></div>
+    <div class="blk"><div class="bh">${ic('cap')}<h4>升學出路</h4></div>${F.upn?`<p class="upn">${esc(F.upn)}</p>`:''}${F.schools.length?`<div class="sch-t">${F.schools.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${(!F.upn&&!F.schools.length)?li(p.up):''}</div>
+    <div class="blk"><div class="bh">${ic('medal')}<h4>榮譽榜</h4></div><ul class="honor">${p.skill.map(x=>`<li>${ic('medal')}<span>${hlKW(x)}</span></li>`).join('')}</ul></div>
    </div></div>`;
   say(`小維走到第 ${PROGS.indexOf(p)+1} 站，遇見了<b>${esc(b.n)}</b>，一位${esc(b.sub)}的夥伴。`,b.e);
 }
@@ -211,7 +279,8 @@ const TAB_SAY={sch:['小維來到<b>翡翠寶庫</b>。選好自己的條件，�
 function tab(n){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===n));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
  if(n==='prog'){renderDetail()}else say(...TAB_SAY[n])}
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){$('q').value='';search();tab(t.dataset.tab)}});
-$('schForm').innerHTML=Object.entries(SEL).map(([k,v])=>`<div class="fld"><label>${v.t}</label><select id="s_${k}">${v.o.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('')}</select></div>`).join('')+'<div class="fld chk"><input type="checkbox" id="s_sib"><label for="s_sib" style="margin:0">兄弟姊妹同校就讀（+5,000）</label></div>';
+$('ladder').innerHTML=SEL.exam.o.filter(o=>o[1][1]>0).slice().reverse().map(o=>`<div class="row"><span>${esc(o[0])}</span><div class="bar"><i style="width:${Math.max(3,o[1][1]/2000)}%"></i></div><b>${fmt(o[1][1])}</b></div>`).join('');
+$('schForm').innerHTML=Object.entries(SEL).map(([k,v])=>`<div class="fld"><label>${v.t.replace(/^\S+\s/,"")}</label><select id="s_${k}">${v.o.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('')}</select></div>`).join('')+'<div class="fld chk"><input type="checkbox" id="s_sib"><label for="s_sib" style="margin:0">兄弟姊妹同校就讀（+5,000）</label></div>';
 function calc(){const g=k=>SEL[k].o[+$('s_'+k).value];const base=g('enter')[1],picks=[g('exam')[1],g('sport')[1],g('skill')[1]];const sib=$('s_sib').checked?5000:0;
  const lo=base[0]+Math.max(...picks.map(x=>x[0]))+sib,hi=base[1]+Math.max(...picks.map(x=>x[1]))+sib;
  $('amt').textContent=hi===0?'0 元':(lo===hi?fmt(hi):fmt(lo)+' ～ '+fmt(hi))+' 元';const d=g('dorm')[1];$('amtSub').innerHTML=(hi?'入學獎學金估算':'請選擇條件')+(d?'<br>🏠 '+esc(d):'');}
