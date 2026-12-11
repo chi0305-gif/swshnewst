@@ -408,12 +408,12 @@ const STN=[
  {id:'vault',kind:'vault',t:.915,nm:'翡翠寶庫',sub:'入學獎學金',b:bChest,glow:1},
  {id:'end',kind:'end',nm:'奧茲巫師',sub:'抵達翡翠城',b:bBalloon,air:1}
 ];
-function mkLabel(s,i,on){const c=document.createElement('canvas');c.width=520;c.height=190;const x=c.getContext('2d');
+function mkLabel(s,i,on){const c=document.createElement('canvas');c.width=1040;c.height=380;const x=c.getContext('2d');x.scale(2,2);
  x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=14;x.shadowOffsetY=6;
  x.fillStyle=on?'#0f5242':'#fffaf0';x.strokeStyle=on?'#f6dc8e':'#8a5a2b';x.lineWidth=8;const r=40;x.beginPath();x.moveTo(16+r,12);x.arcTo(504,12,504,170,r);x.arcTo(504,170,16,170,r);x.arcTo(16,170,16,12,r);x.arcTo(16,12,504,12,r);x.fill();x.shadowColor='transparent';x.stroke();
  x.fillStyle='#f6c648';x.strokeStyle='#8a5a2b';x.lineWidth=6;x.beginPath();x.arc(86,92,50,0,7);x.fill();x.stroke();x.fillStyle='#3a2410';x.font='900 56px "Noto Serif TC",serif';x.textAlign='center';x.fillText(i+1,86,112);
  x.textAlign='left';x.fillStyle=on?'#f6dc8e':'#1b3a2a';x.font='900 66px "Noto Serif TC","Noto Sans TC",serif';x.fillText(s.nm,156,92);x.fillStyle=on?'#cdeee2':'#7a5a30';x.font='700 38px "Noto Sans TC",sans-serif';x.fillText(s.sub,158,144);
- const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+ const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.colorSpace=THREE.SRGBColorSpace;return t}
 function init3D(){
  const host=$('stage');
  try{R=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(e){return false}
@@ -459,7 +459,7 @@ function init3D(){
   if(s.air)anim.push(t=>{body.position.y=Math.sin(t*1.2)*.8});
   if(body.userData.orb)anim.push(t=>{body.userData.orb.scale.setScalar(1+Math.sin(t*3)*.2)});
   if(s.glow){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffe28a,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(8,8,1);sp.position.y=1.6;g.add(sp);anim.push(t=>{sp.material.opacity=.55+Math.sin(t*3)*.25})}
-  s.tOff=mkLabel(s,i,false);s.tOn=mkLabel(s,i,true);const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:s.tOff,transparent:true,depthTest:false}));lb.scale.set(10,3.65,1);s.lbY=s.air?10:(s.id==='it'?6.8:s.id==='elec'?7:s.id==='ec'?7.6:6.2)+(i%3)*2.8;lb.position.set(0,s.lbY,0);lb.renderOrder=20;g.add(lb);s.lb=lb;
+  s.tOff=mkLabel(s,i,false);s.tOn=mkLabel(s,i,true);const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:s.tOff,transparent:true,depthTest:false,fog:false}));lb.scale.set(10,3.65,1);s.lbY=s.air?10:(s.id==='it'?6.8:s.id==='elec'?7:s.id==='ec'?7.6:6.2)+(i%3)*2.8;lb.position.set(0,s.lbY,0);lb.renderOrder=20;g.add(lb);s.lb=lb;
   g.userData.sid=s.id;SC.add(g);s.g=g;STG[s.id]=g});
  /* 小維 */
  TOKEN=new THREE.Group();const d=bDorothy();TOKEN.add(d);const t=bToto();t.position.set(-1.1,0,.2);TOKEN.add(t);TOKEN.userData={d,t};SC.add(TOKEN);placeToken(0);
