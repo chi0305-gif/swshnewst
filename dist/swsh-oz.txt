@@ -185,6 +185,15 @@ main{margin-top:14px;perspective:1400px}
 .btn{box-shadow:0 4px 0 #0b3d33}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3d33}
 .crest{transform:translateZ(0);box-shadow:0 0 0 5px #08352b,0 0 0 6px #e8b64c88,0 10px 20px #0008,0 0 26px #e8b64c44!important}
 @media(max-width:900px){.say-over{position:absolute;right:10px}.say-over .bub{font-size:.82rem;padding:8px 12px}.say-over .av{width:42px;height:42px;font-size:1.3rem}.hint3{display:none}.stops{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.stop{flex:none}#stage{height:70vh}}
+.lb3{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;background:#fffaf0;border:2px solid #8a5a2b;border-radius:16px;box-shadow:0 3px 8px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap;pointer-events:auto;font-family:"Noto Serif TC","Noto Sans TC",serif}
+.lb3 b{width:26px;height:26px;border-radius:50%;background:#f6c648;border:2px solid #8a5a2b;color:#3a2410;display:grid;place-items:center;font-size:15px;font-weight:900}
+.lb3 span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.lb3 i{font-style:normal;font-weight:900;font-size:16px;color:#1b3a2a}
+.lb3 em{font-style:normal;font-weight:700;font-size:11.5px;color:#7a5a30}
+.lb3.on{background:#0f5242;border-color:#f6dc8e}.lb3.on i{color:#f6dc8e}.lb3.on em{color:#cdeee2}
+.lb3:hover{transform:translate(-50%,-100%) scale(1.06)}
+@media(max-width:700px){.lb3 i{font-size:14px}.lb3 em{display:none}.lb3 b{width:22px;height:22px;font-size:13px}}
+.lb3.ov em{display:none}.lb3.ov{padding:3px 10px 3px 4px;gap:5px}.lb3.ov b{width:22px;height:22px;font-size:13px}.lb3.ov i{font-size:15px}
 </style>
 </head>
 <body>
@@ -459,7 +468,7 @@ function init3D(){
   if(s.air)anim.push(t=>{body.position.y=Math.sin(t*1.2)*.8});
   if(body.userData.orb)anim.push(t=>{body.userData.orb.scale.setScalar(1+Math.sin(t*3)*.2)});
   if(s.glow){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),color:0xffe28a,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(8,8,1);sp.position.y=1.6;g.add(sp);anim.push(t=>{sp.material.opacity=.55+Math.sin(t*3)*.25})}
-  s.tOff=mkLabel(s,i,false);s.tOn=mkLabel(s,i,true);const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:s.tOff,transparent:true,depthTest:false,fog:false}));lb.scale.set(10,3.65,1);s.lbY=s.air?10:(s.id==='it'?6.8:s.id==='elec'?7:s.id==='ec'?7.6:6.2)+(i%3)*2.8;lb.position.set(0,s.lbY,0);lb.renderOrder=20;g.add(lb);s.lb=lb;
+  s.lbY=s.air?10:(s.id==='it'?6.8:s.id==='elec'?7:s.id==='ec'?7.6:6.2)+(i%2)*1.2;const el=document.createElement('div');el.className='lb3';el.innerHTML='<b>'+(i+1)+'</b><span><i>'+s.nm+'</i><em>'+s.sub+'</em></span>';el.addEventListener('click',()=>pick(s.id));$('stage').appendChild(el);s.el=el;
   g.userData.sid=s.id;SC.add(g);s.g=g;STG[s.id]=g});
  /* 小維 */
  TOKEN=new THREE.Group();const d=bDorothy();TOKEN.add(d);const t=bToto();t.position.set(-1.1,0,.2);TOKEN.add(t);TOKEN.userData={d,t};SC.add(TOKEN);placeToken(0);
@@ -505,7 +514,7 @@ function placeToken(t){const p=curve.getPointAt(t),tg=curve.getTangentAt(t),n=ne
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  anim.forEach(f=>f(t));clouds.forEach((c,i)=>{c.position.x+=dt*(1+i%3*.4);if(c.position.x>170)c.position.x=-110});
  if(Math.abs(tokGoal-tokT)>.0008){tokT+=Math.sign(tokGoal-tokT)*Math.min(Math.abs(tokGoal-tokT),dt*.22);placeToken(tokT);TOKEN.userData.d.position.y=Math.abs(Math.sin(t*11))*.18;TOKEN.userData.t.position.y=Math.abs(Math.sin(t*14))*.12}else{TOKEN.userData.d.position.y=0;TOKEN.userData.t.position.y=0}
- STN.forEach(s=>{if(s.lb){const d=CAM.position.distanceTo(s.g.position),q=Math.max(1,Math.min(1.6,d/38));s.lb.scale.set(10*q,3.65*q,1);s.lb.position.y=s.lbY*(.6+.4*q)}});
+ {const w=$('stage').clientWidth,h=$('stage').clientHeight,v=new THREE.Vector3();STN.forEach(s=>{if(!s.el)return;v.copy(s.g.position);v.y+=s.lbY;v.project(CAM);const vis=v.z<1&&v.z>-1;s.el.style.display=vis?'':'none';if(vis){s.el.style.left=((v.x*.5+.5)*w)+'px';s.el.style.top=((-v.y*.5+.5)*h-(ovw?(STN.indexOf(s)%3)*38:0))+'px';s.el.classList.toggle('ov',!!ovw);s.el.style.zIndex=s.el.classList.contains('on')?30:10}})}
  STN.forEach(s=>{const k=(s.id===hov)?1.06:1;s.g.scale.x+=(k-s.g.scale.x)*.2;s.g.scale.y=s.g.scale.z=s.g.scale.x});
  const off=want.off.clone().multiplyScalar(zoom).applyAxisAngle(new THREE.Vector3(0,1,0),yaw);const dp=want.tgt.clone().add(off);
  camPos.lerp(dp,.045);camTgt.lerp(want.tgt,.06);CAM.position.copy(camPos);CAM.lookAt(camTgt);R.render(SC,CAM)}
@@ -519,7 +528,7 @@ function bindInput(){const cv=R.domElement;
  cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom=Math.max(.55,Math.min(1.7,zoom*(1+e.deltaY*.001)))},{passive:false});
  cv.style.touchAction='pan-y'}
 function markOn(){document.querySelectorAll('.stop').forEach(b=>{const id=b.dataset.s,s=STM[id];b.classList.toggle('on',cmpMode?cmpSel.includes(s.p):cur===id)});
- STN.forEach(s=>{if(s.lb)s.lb.material.map=(cmpMode?cmpSel.includes(s.p):(!ovw&&cur===s.id)||(ovw&&cur===s.id))?s.tOn:s.tOff;if(s.lb)s.lb.material.needsUpdate=true});
+ STN.forEach(s=>{if(s.el)s.el.classList.toggle('on',cmpMode?cmpSel.includes(s.p):cur===s.id)});
  if(GL){setView();const s=STM[cur];tokGoal=s.air?.985:(s.t!==undefined?s.t:0)}
  $('vbtn').classList.toggle('on',ovw)}
 const STM=Object.fromEntries(STN.map(s=>[s.id,s]));
