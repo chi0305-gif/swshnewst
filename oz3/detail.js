@@ -71,7 +71,7 @@ document.addEventListener('keydown',e=>{const ty=/INPUT|SELECT|TEXTAREA/.test(do
  else if(e.key==='Escape'){$('q').value='';search();$('q').blur()}});
 $('stops').innerHTML=STN.map((s,i)=>`<button class="stop" data-s="${s.id}" type="button"><i>${i+1}</i>${s.nm}</button>`).join('');
 $('stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)pick(b.dataset.s)});
-$('vbtn').onclick=()=>{ovw=true;yaw=0;zoom=1;markOn()};
+$('vbtn').onclick=()=>{ovw=true;yaw=0;pitch=0;zoom=1;markOn()};
 const ok=(()=>{try{return init3D()}catch(err){console.error(err);return false}})();
 if(!ok){$('stage').classList.add('nogl');$('stage').insertAdjacentHTML('afterbegin','<div class="glmsg">此裝置無法顯示 3D 場景，請直接點下方站點查看資料。</div>')}
 markOn();renderDetail();say(OPEN);

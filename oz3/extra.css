@@ -33,3 +33,5 @@ main{margin-top:14px;perspective:1400px}
 .lb3:hover{transform:translate(-50%,-100%) scale(1.06)}
 @media(max-width:700px){.lb3 i{font-size:14px}.lb3 em{display:none}.lb3 b{width:22px;height:22px;font-size:13px}}
 .lb3.ov em{display:none}.lb3.ov{padding:3px 10px 3px 4px;gap:5px}.lb3.ov b{width:22px;height:22px;font-size:13px}.lb3.ov i{font-size:15px}
+#storm{position:absolute;inset:0;z-index:60;transition:opacity .9s}#storm.out{opacity:0;pointer-events:none}
+#stormSkip{position:absolute;right:14px;bottom:14px;z-index:61;border:0;border-radius:20px;padding:7px 14px;font:700 .9rem inherit;background:rgba(255,255,255,.85);cursor:pointer}
