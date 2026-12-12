@@ -10,7 +10,7 @@ body='''<body>
  <a class="tel" href="tel:038561455">📞 03-8561455 #314、336</a></div></div>
 <div class="scene"><div class="scene-in">
  <div class="say-over"><div class="av" id="sayAv">🎒</div><div class="bub" id="say"></div></div>
- <div id="stage"><div class="hint3">拖曳旋轉（上下左右）・Ctrl＋滾輪縮放・點角色看資料</div><div class="stops" id="stops"></div></div></div>
+ <div id="stage"><div class="hint3">拖曳 360° 旋轉・Ctrl＋滾輪縮放・點角色看資料</div><div class="stops" id="stops"></div></div></div>
  <div class="scene-tools"><p id="tip" style="font-size:.85rem;color:#9fd8c6">在 3D 世界裡點任何角色（或下方站名、鍵盤 1～9），這一站的資料立刻攤開</p><div><button class="tog on" id="vbtn" type="button">🗺 全景</button> <button class="tog" id="cmpTog" type="button">⚔ 兩站對照</button> <button class="tog" id="printBtn" type="button">🖨 列印</button></div></div></div>
 <div class="gems" style="margin-top:6px">
  <div><b>6 大學程</b><span>6 位夥伴各有專長</span></div><div><b>最高 20 萬</b><span>會考 5A++ 入學獎學金</span></div>
